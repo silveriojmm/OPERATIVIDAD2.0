@@ -1,0 +1,755 @@
+/* ========================================================================
+   sidebar.css — Department sidebar (left) + Side panel (right)
+   DN Z45 Operatividad — Premium Power BI-style dark dashboard
+   ======================================================================== */
+
+/* ========================================================================
+   DEPARTMENT SIDEBAR — Left side navigation
+   ======================================================================== */
+.dept-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: rgba(10, 14, 23, 0.95);
+  border-right: 1px solid var(--border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  transition: transform var(--anim-base), box-shadow var(--anim-base);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dept-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(212, 160, 23, 0.15),
+    rgba(17, 141, 255, 0.1),
+    rgba(212, 160, 23, 0.15),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Sidebar Title */
+.dept-sidebar-title {
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.dept-sidebar-title i {
+  writing-mode: horizontal-tb;
+  transform: rotate(180deg);
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+}
+
+/* Department Buttons */
+.dept-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  margin-bottom: 6px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.3px;
+}
+
+.dept-btn:hover {
+  border-color: rgba(212, 160, 23, 0.3);
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.08);
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.1);
+}
+
+.dept-btn:active {
+  transform: scale(0.95);
+}
+
+/* Active department */
+.dept-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.12);
+  box-shadow: 0 0 16px rgba(212, 160, 23, 0.15), inset 0 0 8px rgba(212, 160, 23, 0.05);
+}
+
+.dept-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-gold), var(--accent-gold-dark));
+  border-radius: 0 2px 2px 0;
+}
+
+.dept-btn.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(212, 160, 23, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ALL button variant */
+.dept-btn-all {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.1), rgba(17, 141, 255, 0.08));
+  border-color: rgba(212, 160, 23, 0.2);
+  font-size: 0.6rem;
+  letter-spacing: 0.5px;
+}
+
+.dept-btn-all:hover {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.18), rgba(17, 141, 255, 0.12));
+  box-shadow: 0 0 16px rgba(212, 160, 23, 0.15);
+}
+
+.dept-btn-all.active {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.2), rgba(17, 141, 255, 0.15));
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 20px rgba(212, 160, 23, 0.2);
+}
+
+/* Sidebar divider */
+.dept-sidebar-divider {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+/* Sidebar bottom section */
+.dept-sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+/* Main content offset when sidebar is visible */
+.main-with-sidebar {
+  margin-left: var(--sidebar-width);
+}
+
+/* ========================================================================
+   SIDE PANEL — Right side action panel
+   ======================================================================== */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--side-panel-width);
+  height: 100vh;
+  background: rgba(10, 14, 23, 0.95);
+  border-left: 1px solid var(--border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  transition: transform var(--anim-base);
+  overflow-y: auto;
+}
+
+.side-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(17, 141, 255, 0.1),
+    rgba(166, 105, 194, 0.08),
+    rgba(17, 141, 255, 0.1),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Clock display */
+.side-panel-clock {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 6px 4px;
+  margin-bottom: 8px;
+  background: rgba(17, 141, 255, 0.06);
+  border: 1px solid rgba(17, 141, 255, 0.12);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.side-panel-clock-time {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: block;
+}
+
+/* Action buttons */
+.side-panel-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all var(--transition-base);
+  margin-bottom: 4px;
+  position: relative;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.side-panel-btn:hover {
+  border-color: rgba(17, 141, 255, 0.3);
+  color: var(--accent-blue);
+  background: rgba(17, 141, 255, 0.08);
+  transform: scale(1.08);
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.side-panel-btn:active {
+  transform: scale(0.95);
+}
+
+/* Tooltips */
+.side-panel-btn[data-tooltip] {
+  position: relative;
+}
+
+.side-panel-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  background: rgba(10, 14, 23, 0.95);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.side-panel-btn[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Active state for panel buttons */
+.side-panel-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.1);
+}
+
+/* Notification dot indicator */
+.side-panel-btn .notif-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 6px rgba(253, 98, 94, 0.5);
+  animation: pulseBadge 2s infinite;
+  pointer-events: none;
+}
+
+/* Panel dividers */
+.side-panel-divider {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+/* Panel sections */
+.side-panel-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.side-panel-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.side-panel-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+/* Theme toggle button specific */
+.side-panel-btn.theme-toggle:hover {
+  border-color: rgba(166, 105, 194, 0.3);
+  color: var(--accent-purple);
+  background: rgba(166, 105, 194, 0.08);
+  box-shadow: 0 0 12px rgba(166, 105, 194, 0.15);
+}
+
+/* Fullscreen button specific */
+.side-panel-btn.fullscreen-btn:hover {
+  border-color: rgba(0, 183, 195, 0.3);
+  color: var(--accent-teal);
+  background: rgba(0, 183, 195, 0.08);
+  box-shadow: 0 0 12px rgba(0, 183, 195, 0.15);
+}
+
+/* Export button specific */
+.side-panel-btn.export-btn:hover {
+  border-color: rgba(97, 216, 0, 0.3);
+  color: var(--accent-green);
+  background: rgba(97, 216, 0, 0.08);
+  box-shadow: 0 0 12px rgba(97, 216, 0, 0.15);
+}
+
+/* Main content offset when side panel is visible */
+.main-with-sidepanel {
+  margin-right: var(--side-panel-width);
+}
+
+/* ========================================================================
+   MOBILE TOGGLE
+   ======================================================================== */
+.dept-mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  z-index: 160;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  background: rgba(10, 14, 23, 0.9);
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 160, 23, 0.15);
+  transition: all var(--transition-base);
+}
+
+.dept-mobile-toggle:hover {
+  background: rgba(212, 160, 23, 0.15);
+  transform: scale(1.08);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 160, 23, 0.25);
+}
+
+.side-panel-mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 160;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 141, 255, 0.4);
+  background: rgba(10, 14, 23, 0.9);
+  color: var(--accent-blue);
+  font-size: 1.1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 12px rgba(17, 141, 255, 0.15);
+  transition: all var(--transition-base);
+}
+
+.side-panel-mobile-toggle:hover {
+  background: rgba(17, 141, 255, 0.15);
+  transform: scale(1.08);
+}
+
+/* ========================================================================
+   LIGHT THEME OVERRIDES
+   ======================================================================== */
+body.light-theme .dept-sidebar,
+body.light-theme .side-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .dept-btn {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-theme .dept-btn:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+  background: rgba(212, 160, 23, 0.06);
+}
+
+body.light-theme .dept-btn.active {
+  border-color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.1);
+}
+
+body.light-theme .side-panel-btn {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-theme .side-panel-btn:hover {
+  border-color: rgba(17, 141, 255, 0.3);
+  background: rgba(17, 141, 255, 0.06);
+}
+
+body.light-theme .side-panel-btn[data-tooltip]::after {
+  background: rgba(255, 255, 255, 0.97);
+  color: #1a1a1a;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .side-panel-clock {
+  background: rgba(17, 141, 255, 0.05);
+  border-color: rgba(17, 141, 255, 0.15);
+  color: #0d6efd;
+}
+
+body.light-theme .side-panel-clock-time {
+  color: #1a1a1a;
+}
+
+body.light-theme .dept-sidebar-divider,
+body.light-theme .side-panel-divider {
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.08), transparent);
+}
+
+/* ========================================================================
+   DEPARTMENT SIDEBAR BUTTONS — Generated via JS renderDeptSidebar()
+   ======================================================================== */
+.dept-sidebar-btn {
+  width: 44px;
+  min-height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-family);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: all var(--transition-base);
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.3px;
+  padding: 4px 2px;
+  user-select: none;
+}
+
+.dept-sidebar-btn:hover {
+  border-color: rgba(212, 160, 23, 0.3);
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.08);
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.1);
+}
+
+.dept-sidebar-btn:active {
+  transform: scale(0.95);
+}
+
+/* Active department sidebar button */
+.dept-sidebar-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.12);
+  box-shadow: 0 0 16px rgba(212, 160, 23, 0.15), inset 0 0 8px rgba(212, 160, 23, 0.05);
+}
+
+.dept-sidebar-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-gold), var(--accent-gold-dark, #b8860b));
+  border-radius: 0 2px 2px 0;
+}
+
+/* Department number badge */
+.dept-sidebar-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Department short label */
+.dept-sidebar-label {
+  font-size: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  opacity: 0.75;
+  color: inherit;
+}
+
+/* Double-click visual feedback animation */
+@keyframes deptDblClickPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.5);
+    background: rgba(212, 160, 23, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(212, 160, 23, 0.3);
+    background: rgba(212, 160, 23, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0);
+    background: var(--glass-bg);
+  }
+}
+
+.dept-sidebar-btn.dblclick-flash {
+  animation: deptDblClickPulse 0.6s ease-out;
+  pointer-events: none; /* Prevent re-trigger during animation */
+}
+
+/* ========================================================================
+   MONITORING CENTER BUTTON — Side panel satellite-dish button
+   ======================================================================== */
+.side-panel-btn.monitoring-center-btn {
+  border-color: rgba(212, 160, 23, 0.35);
+  color: #d4a017;
+  background: rgba(212, 160, 23, 0.06);
+  position: relative;
+}
+
+.side-panel-btn.monitoring-center-btn:hover {
+  border-color: rgba(212, 160, 23, 0.6);
+  color: #ffd700;
+  background: rgba(212, 160, 23, 0.14);
+  box-shadow: 0 0 18px rgba(212, 160, 23, 0.2), inset 0 0 6px rgba(212, 160, 23, 0.05);
+  transform: scale(1.12);
+}
+
+.side-panel-btn.monitoring-center-btn:active {
+  transform: scale(0.93);
+}
+
+/* Satellite-dish pulse ring on hover */
+.side-panel-btn.monitoring-center-btn::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(212, 160, 23, 0);
+  transition: border-color 0.3s ease;
+  pointer-events: none;
+}
+
+.side-panel-btn.monitoring-center-btn:hover::after {
+  border-color: rgba(212, 160, 23, 0.25);
+  animation: monitorPulseRing 1.5s ease-out infinite;
+}
+
+@keyframes monitorPulseRing {
+  0% {
+    border-color: rgba(212, 160, 23, 0.35);
+    inset: -3px;
+  }
+  100% {
+    border-color: rgba(212, 160, 23, 0);
+    inset: -8px;
+  }
+}
+
+/* ========================================================================
+   SIDE TOOLTIP — Tooltip labels for side panel buttons
+   ======================================================================== */
+.side-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  background: rgba(10, 14, 23, 0.95);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.side-panel-btn:hover .side-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ========================================================================
+   SIDE PANEL INFO — Clock and date display
+   ======================================================================== */
+.side-panel-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 2px;
+}
+
+.sp-clock {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.sp-date {
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  opacity: 0.6;
+}
+
+/* ========================================================================
+   LIGHT THEME — New component overrides
+   ======================================================================== */
+body.light-theme .dept-sidebar-btn {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-theme .dept-sidebar-btn:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+  background: rgba(212, 160, 23, 0.06);
+}
+
+body.light-theme .dept-sidebar-btn.active {
+  border-color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.1);
+}
+
+body.light-theme .side-panel-btn.monitoring-center-btn {
+  border-color: rgba(212, 160, 23, 0.3);
+  color: #b8860b;
+  background: rgba(212, 160, 23, 0.04);
+}
+
+body.light-theme .side-panel-btn.monitoring-center-btn:hover {
+  color: #d4a017;
+  background: rgba(212, 160, 23, 0.1);
+  border-color: rgba(212, 160, 23, 0.5);
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.1);
+}
+
+body.light-theme .side-tooltip {
+  background: rgba(255, 255, 255, 0.97);
+  color: #1a1a1a;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .sp-clock {
+  color: #1a1a1a;
+}
+
+body.light-theme .sp-date {
+  color: #666;
+}

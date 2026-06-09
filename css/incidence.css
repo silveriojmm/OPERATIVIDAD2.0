@@ -1,0 +1,171 @@
+/* ========================================================================
+   incidence.css — Incidence detail modal styles
+   Source: INCIDENCE DETAIL MODAL section
+   ======================================================================== */
+
+/* ===== INCIDENCE DETAIL MODAL ===== */
+.dd-incidence-overlay {
+  position: fixed; inset: 0; z-index: 10001;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.dd-incidence-overlay.active {
+  opacity: 1; pointer-events: auto;
+}
+.dd-incidence-modal {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.99), rgba(10, 14, 23, 0.99));
+  border: 2px solid rgba(212,160,23,0.35);
+  border-radius: 24px; padding: 48px 56px;
+  max-width: 780px; width: 94%;
+  position: relative;
+  transform: scale(0.5) translateY(40px); opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(212,160,23,0.2), 0 0 120px rgba(212,160,23,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: incidenceGlow 2.5s ease-in-out infinite;
+}
+.dd-incidence-overlay.active .dd-incidence-modal {
+  transform: scale(1) translateY(0); opacity: 1;
+}
+.dd-incidence-modal::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(90deg, #d4a017, #118dff, #a669c2, #00b7c3, #d4a017);
+  background-size: 200% 100%;
+  animation: gradientShift 3s linear infinite;
+}
+.dd-incidence-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04); color: #b0b0b0;
+  cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.dd-incidence-close:hover { color: #fd625e; border-color: rgba(253,98,94,0.3); background: rgba(253,98,94,0.08); }
+.dd-incidence-icon { font-size: 3.5rem; margin-bottom: 20px; filter: drop-shadow(0 0 16px currentColor); }
+.dd-incidence-title {
+  font-size: 2.64rem; font-weight: 900; color: #ffffff;
+  text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px;
+  text-shadow: 0 0 30px rgba(255,255,255,0.2), 0 2px 4px rgba(0,0,0,0.5);
+}
+.dd-incidence-category {
+  font-size: 0.95rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.5px; margin-bottom: 28px; padding: 7px 18px;
+  border-radius: 10px; display: inline-block;
+}
+.dd-incidence-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px;
+}
+.dd-incidence-stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 28px 22px; text-align: center;
+  transition: all 0.25s ease; position: relative; overflow: hidden;
+}
+.dd-incidence-stat:hover {
+  background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15);
+  transform: translateY(-3px);
+}
+.dd-incidence-stat::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  border-radius: 0 0 14px 14px;
+}
+.dd-incidence-stat:first-child::after { background: linear-gradient(90deg, transparent, #118dff, transparent); }
+.dd-incidence-stat:last-child::after { background: linear-gradient(90deg, transparent, #d4a017, transparent); }
+.dd-incidence-stat-label { font-size: 1.1rem; color: #b0b0b0; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+.dd-incidence-stat-value { font-size: 3.6rem; font-weight: 900; color: #e8e8e8; margin-top: 10px; letter-spacing: -0.5px; text-transform: uppercase; }
+.dd-incidence-change-bar {
+  height: 10px; border-radius: 5px; background: rgba(255,255,255,0.06);
+  margin-top: 20px; overflow: hidden; position: relative;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.dd-incidence-change-fill {
+  height: 100%; border-radius: 5px; transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px currentColor;
+}
+.dd-incidence-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 24px; font-size: 1rem; color: #b0b0b0;
+}
+.dd-incidence-trend-badge {
+  padding: 8px 20px; border-radius: 12px; font-weight: 800; font-size: 1.05rem;
+  display: flex; align-items: center; gap: 8px;
+  letter-spacing: 0.5px;
+}
+/* Table row double-click highlight cursor */
+.dd-exec-table tbody tr { cursor: pointer; transition: all 0.2s ease; }
+.dd-exec-table tbody tr:hover td { background: rgba(212,160,23,0.08) !important; }
+.dd-exec-table tbody tr:active td { background: rgba(212,160,23,0.15) !important; }
+.dd-incidence-hint {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  font-size: 0.78rem; color: rgba(255,255,255,0.4); letter-spacing: 1px;
+  text-transform: uppercase; pointer-events: none;
+  animation: hintPulse 2s ease-in-out infinite;
+}
+/* Analysis panel */
+.dd-analysis-panel { display: flex; flex-direction: column; gap: 14px; }
+.dd-analysis-block {
+  background: rgba(17, 24, 39, 0.5); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px; padding: 16px 18px;
+}
+.dd-ab-title {
+  font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  color: #d4a017; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.dd-ab-title i { font-size: 0.78rem; }
+.dd-ab-text { font-size: 0.92rem; color: #e8e8e8; line-height: 1.6; }
+.dd-ab-value { font-size: 1.3rem; font-weight: 800; color: #e8e8e8; margin-top: 4px; }
+.dd-ab-sub { font-size: 0.82rem; color: #b0b0b0; margin-top: 3px; }
+.dd-analysis-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* Best / Worst blocks */
+.dd-best-block { border-left: 3px solid #61d800; }
+.dd-worst-block { border-left: 3px solid #fd625e; }
+/* Alerts block */
+.dd-alerts-block { border-left: 3px solid #f59e0b; }
+.dd-alert-item { font-size: 0.88rem; color: #fd625e; padding: 3px 0; display: flex; align-items: center; gap: 8px; }
+.dd-alert-item i { font-size: 0.78rem; }
+/* Recommendations block */
+.dd-rec-block { border-left: 3px solid #22d3ee; }
+.dd-rec-item { font-size: 0.88rem; color: #e8e8e8; padding: 3px 0; }
+/* Balance bar */
+.dd-balance-bar-container { margin-top: 6px; }
+.dd-balance-labels { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
+.dd-balance-pos-label { color: #61d800; }
+.dd-balance-neg-label { color: #fd625e; }
+.dd-balance-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.04); }
+.dd-balance-pos-fill { background: linear-gradient(90deg, #61d800, #4caf50); transition: width 0.6s; }
+.dd-balance-neu-fill { background: #b0b0b0; transition: width 0.6s; }
+.dd-balance-neg-fill { background: linear-gradient(90deg, #ef4444, #fd625e); transition: width 0.6s; }
+.dd-balance-result { text-align: center; font-size: 0.92rem; font-weight: 700; margin-top: 6px; }
+/* Threat & Efficiency */
+.dd-threat-block { border-left: 3px solid #ef4444; }
+.dd-efficiency-block { border-left: 3px solid #61d800; }
+/* Verdict */
+.dd-verdict-block {
+  border: 1px solid rgba(212,160,23,0.2);
+  background: linear-gradient(135deg, rgba(212,160,23,0.05), rgba(17,24,39,0.5));
+}
+.dd-verdict-content { font-size: 1.1rem; font-weight: 700; text-align: center; padding: 12px; }
+/* Footer */
+.dd-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px; background: #000000; border-top: 1px solid rgba(212,160,23,0.15);
+  font-size: 0.82rem; color: #b0b0b0; flex-shrink: 0; z-index: 10;
+}
+.dd-footer-left { display: flex; align-items: center; gap: 12px; }
+.dd-footer-title { font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.dd-footer-right { display: flex; align-items: center; gap: 16px; }
+.dd-footer-logo { height: 28px; width: auto; opacity: 0.7; }
+/* Responsive */
+
+
+
+
+
+
+
+
+

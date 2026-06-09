@@ -1,0 +1,1165 @@
+/* ========================================================================
+   tables.css — Executive table, ranking, heatmap
+   DN Z45 Operatividad — Premium Power BI-style dark dashboard
+   ======================================================================== */
+
+/* ========================================================================
+   EXECUTIVE TABLE — Full-width data table with premium styling
+   ======================================================================== */
+.exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  position: relative;
+}
+
+/* Table header */
+.exec-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.exec-table thead th {
+  background: rgba(10, 14, 23, 0.92);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 2px solid rgba(212, 160, 23, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  position: relative;
+}
+
+.exec-table thead th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.15), transparent);
+}
+
+/* Table body */
+.exec-table tbody td {
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.92rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all var(--transition-base);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+/* Striped rows */
+.exec-table tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.exec-table tbody tr:nth-child(even) {
+  background: rgba(17, 141, 255, 0.035);
+}
+
+/* Hover highlight — gold tint */
+.exec-table tbody tr:hover td {
+  background: rgba(212, 160, 23, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.exec-table tbody tr:nth-child(odd):hover td {
+  background: rgba(212, 160, 23, 0.05);
+}
+
+.exec-table tbody tr:nth-child(even):hover td {
+  background: rgba(212, 160, 23, 0.07);
+}
+
+/* Active/clicked row */
+.exec-table tbody tr:active td {
+  background: rgba(212, 160, 23, 0.12) !important;
+}
+
+/* Cursor for interactive rows */
+.exec-table tbody tr {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Numeric values — tabular alignment */
+.exec-table .col-number {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.exec-table .col-dept {
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.exec-table .col-positive {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.exec-table .col-negative {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.exec-table .col-neutral {
+  color: var(--text-muted);
+}
+
+/* Table card wrapper for scrollable tables */
+.table-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.table-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue), var(--accent-teal));
+  opacity: 0.5;
+  z-index: 4;
+}
+
+/* Responsive horizontal scroll wrapper */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive::-webkit-scrollbar {
+  height: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(212, 160, 23, 0.15);
+  border-radius: 2px;
+}
+
+/* ========================================================================
+   RANKING — Ranked items with position badges
+   ======================================================================== */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.5s ease both;
+}
+
+/* Alternating backgrounds */
+.ranking-item:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.ranking-item:nth-child(even) {
+  background: rgba(17, 141, 255, 0.025);
+  border-color: rgba(17, 141, 255, 0.06);
+}
+
+/* Hover lift effect */
+.ranking-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  border-color: rgba(212, 160, 23, 0.2);
+  background: rgba(212, 160, 23, 0.04);
+}
+
+/* Position badge */
+.ranking-pos {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* #1 Gold */
+.ranking-pos.rank-1 {
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.2), rgba(255, 242, 204, 0.15));
+  color: #d4a017;
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.15);
+}
+
+/* #2 Silver */
+.ranking-pos.rank-2 {
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(220, 220, 220, 0.1));
+  color: #c0c0c0;
+  border: 1px solid rgba(192, 192, 192, 0.3);
+  box-shadow: 0 0 8px rgba(192, 192, 192, 0.1);
+}
+
+/* #3 Bronze */
+.ranking-pos.rank-3 {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.2), rgba(222, 184, 135, 0.1));
+  color: #cd7f32;
+  border: 1px solid rgba(205, 127, 50, 0.3);
+  box-shadow: 0 0 8px rgba(205, 127, 50, 0.1);
+}
+
+/* #4+ default */
+.ranking-pos.rank-default {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Department name */
+.ranking-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+/* Score */
+.ranking-score {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Trend indicator */
+.ranking-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ranking-trend.trend-up {
+  background: rgba(97, 216, 0, 0.1);
+  color: var(--accent-green);
+  border: 1px solid rgba(97, 216, 0, 0.2);
+}
+
+.ranking-trend.trend-down {
+  background: rgba(253, 98, 94, 0.1);
+  color: var(--accent-red);
+  border: 1px solid rgba(253, 98, 94, 0.2);
+}
+
+.ranking-trend.trend-neutral {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Progress bar for score */
+.ranking-progress {
+  flex: 1;
+  max-width: 120px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 8px;
+}
+
+.ranking-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.ranking-progress-fill.progress-gold {
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0.7), rgba(212, 160, 23, 0.4));
+}
+
+.ranking-progress-fill.progress-green {
+  background: linear-gradient(90deg, rgba(97, 216, 0, 0.7), rgba(97, 216, 0, 0.4));
+}
+
+.ranking-progress-fill.progress-red {
+  background: linear-gradient(90deg, rgba(253, 98, 94, 0.7), rgba(253, 98, 94, 0.4));
+}
+
+.ranking-progress-fill.progress-neutral {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+}
+
+/* Staggered animation delays */
+.ranking-item:nth-child(1) { animation-delay: 0.05s; }
+.ranking-item:nth-child(2) { animation-delay: 0.1s; }
+.ranking-item:nth-child(3) { animation-delay: 0.15s; }
+.ranking-item:nth-child(4) { animation-delay: 0.2s; }
+.ranking-item:nth-child(5) { animation-delay: 0.25s; }
+.ranking-item:nth-child(6) { animation-delay: 0.3s; }
+.ranking-item:nth-child(7) { animation-delay: 0.35s; }
+.ranking-item:nth-child(8) { animation-delay: 0.4s; }
+.ranking-item:nth-child(9) { animation-delay: 0.45s; }
+
+/* ========================================================================
+   HEATMAP — Color-coded grid table
+   ======================================================================== */
+.heatmap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 0.75rem;
+}
+
+/* Header */
+.heatmap-table thead th {
+  background: rgba(10, 14, 23, 0.85);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+  white-space: nowrap;
+}
+
+/* First column sticky */
+.heatmap-table tbody td:first-child,
+.heatmap-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: rgba(10, 14, 23, 0.9);
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-align: left;
+  padding: 10px 14px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(212, 160, 23, 0.1);
+}
+
+.heatmap-table thead th:first-child {
+  z-index: 3;
+  background: rgba(10, 14, 23, 0.92);
+}
+
+/* Body cells */
+.heatmap-table tbody td {
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 4px;
+  transition: all var(--transition-base);
+  cursor: default;
+  position: relative;
+}
+
+/* Hover tooltip cell highlight */
+.heatmap-table tbody td:hover {
+  transform: scale(1.05);
+  z-index: 1;
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.2);
+  outline: 2px solid rgba(212, 160, 23, 0.3);
+  outline-offset: -1px;
+}
+
+/* Color scale: red (low) → yellow (mid) → green (high) */
+.heatmap-cell-low {
+  background: rgba(253, 98, 94, 0.25);
+  color: #ff9a8b;
+}
+
+.heatmap-cell-low-mid {
+  background: rgba(253, 180, 94, 0.2);
+  color: #ffb366;
+}
+
+.heatmap-cell-mid {
+  background: rgba(255, 200, 50, 0.15);
+  color: #ffd633;
+}
+
+.heatmap-cell-mid-high {
+  background: rgba(180, 220, 50, 0.15);
+  color: #c8e64a;
+}
+
+.heatmap-cell-high {
+  background: rgba(97, 216, 0, 0.2);
+  color: #7ae600;
+}
+
+.heatmap-cell-very-high {
+  background: rgba(97, 216, 0, 0.3);
+  color: #61d800;
+}
+
+.heatmap-cell-empty {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-dim);
+}
+
+/* Row hover */
+.heatmap-table tbody tr:hover td {
+  filter: brightness(1.15);
+}
+
+.heatmap-table tbody tr:hover td:first-child {
+  filter: none;
+  background: rgba(10, 14, 23, 0.95);
+}
+
+/* ========================================================================
+   LIGHT THEME OVERRIDES
+   ======================================================================== */
+body.light-theme .exec-table thead th {
+  background: rgba(240, 242, 245, 0.98);
+  color: rgba(0, 0, 0, 0.7);
+  border-bottom-color: rgba(212, 160, 23, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .exec-table tbody td {
+  color: rgba(0, 0, 0, 0.65);
+  border-bottom-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .exec-table tbody tr:nth-child(odd) {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+body.light-theme .exec-table tbody tr:nth-child(even) {
+  background: rgba(17, 141, 255, 0.025);
+}
+
+body.light-theme .exec-table tbody tr:hover td {
+  background: rgba(212, 160, 23, 0.06);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+body.light-theme .table-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .ranking-item {
+  background: rgba(0, 0, 0, 0.015);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .ranking-item:nth-child(even) {
+  background: rgba(17, 141, 255, 0.02);
+}
+
+body.light-theme .ranking-item:hover {
+  background: rgba(212, 160, 23, 0.04);
+  border-color: rgba(212, 160, 23, 0.2);
+}
+
+body.light-theme .ranking-name {
+  color: #1a1a1a;
+}
+
+body.light-theme .ranking-score {
+  color: #1a1a1a;
+}
+
+body.light-theme .heatmap-table thead th {
+  background: rgba(240, 242, 245, 0.98);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-theme .heatmap-table tbody td:first-child,
+body.light-theme .heatmap-table thead th:first-child {
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--accent-gold-dark);
+}
+
+body.light-theme .heatmap-cell-low {
+  background: rgba(253, 98, 94, 0.15);
+  color: #d32f2f;
+}
+
+body.light-theme .heatmap-cell-low-mid {
+  background: rgba(253, 180, 94, 0.12);
+  color: #e65100;
+}
+
+body.light-theme .heatmap-cell-mid {
+  background: rgba(200, 180, 50, 0.1);
+  color: #f9a825;
+}
+
+body.light-theme .heatmap-cell-mid-high {
+  background: rgba(150, 200, 50, 0.1);
+  color: #689f38;
+}
+
+body.light-theme .heatmap-cell-high {
+  background: rgba(97, 216, 0, 0.12);
+  color: #2e7d32;
+}
+
+body.light-theme .heatmap-cell-very-high {
+  background: rgba(97, 216, 0, 0.18);
+  color: #1b5e20;
+}
+
+/* ========================================================================
+   TABLE FULLSCREEN OVERLAY — Expanded table for monitoring centers
+   Optimized for Full HD and 4K large-screen readability
+   ======================================================================== */
+
+/* Overlay — fixed, covers entire viewport */
+.table-fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background: rgba(5, 8, 15, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: auto;
+}
+
+.table-fullscreen-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.table-fullscreen-hiding {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+/* Header bar — title + close button */
+.table-fullscreen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.8));
+  border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.table-fullscreen-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.table-fullscreen-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-fullscreen-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: rgba(17, 141, 255, 0.12);
+  color: #118dff;
+  border: 1px solid rgba(17, 141, 255, 0.25);
+  white-space: nowrap;
+}
+
+.table-fullscreen-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Close / restore button */
+.table-fullscreen-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 1px solid rgba(253, 98, 94, 0.3);
+  border-radius: 8px;
+  background: rgba(253, 98, 94, 0.08);
+  color: #fd625e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.table-fullscreen-close-btn:hover {
+  background: rgba(253, 98, 94, 0.18);
+  border-color: rgba(253, 98, 94, 0.5);
+  box-shadow: 0 0 16px rgba(253, 98, 94, 0.15);
+  color: #ff8a84;
+  transform: translateY(-1px);
+}
+
+.table-fullscreen-close-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.table-fullscreen-close-btn i {
+  font-size: 0.9rem;
+}
+
+/* Scrollable content area — fills remaining space */
+.table-fullscreen-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 20px 28px 28px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-fullscreen-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-fullscreen-content::-webkit-scrollbar-thumb {
+  background: rgba(212, 160, 23, 0.2);
+  border-radius: 4px;
+}
+
+.table-fullscreen-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Fullscreen table overrides — MUCH bigger text ── */
+.table-fullscreen-table.exec-report-table,
+.table-fullscreen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+/* Sticky header in fullscreen */
+.table-fullscreen-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.table-fullscreen-table thead th {
+  background: rgba(10, 14, 23, 0.96);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 18px 22px;
+  text-align: left;
+  border-bottom: 2px solid rgba(212, 160, 23, 0.3);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Body cells — larger text & more padding */
+.table-fullscreen-table tbody td {
+  padding: 16px 22px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+/* Row height increase */
+.table-fullscreen-table tbody tr {
+  min-height: 52px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Striped rows in fullscreen */
+.table-fullscreen-table tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-fullscreen-table tbody tr:nth-child(even) {
+  background: rgba(17, 141, 255, 0.04);
+}
+
+/* Hover — gold accent */
+.table-fullscreen-table tbody tr:hover td {
+  background: rgba(212, 160, 23, 0.08);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.table-fullscreen-table tbody tr:active td {
+  background: rgba(212, 160, 23, 0.14) !important;
+}
+
+/* Category row in fullscreen */
+.table-fullscreen-table .category-cell {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 22px !important;
+  background: rgba(212, 160, 23, 0.06) !important;
+  color: #d4a017;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+}
+
+/* Sticky first column in fullscreen */
+.table-fullscreen-table .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: rgba(10, 14, 23, 0.92);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  border-right: 1px solid rgba(212, 160, 23, 0.1);
+  white-space: nowrap;
+}
+
+.table-fullscreen-table thead .sticky-col {
+  z-index: 6;
+  background: rgba(10, 14, 23, 0.98);
+}
+
+.table-fullscreen-table tbody tr:hover .sticky-col {
+  background: rgba(15, 20, 30, 0.95);
+}
+
+/* Highlight row (clicked) */
+.table-fullscreen-table .row-highlight td {
+  background: rgba(17, 141, 255, 0.1) !important;
+  border-left: 3px solid #118dff;
+}
+
+/* Trend icons larger in fullscreen */
+.table-fullscreen-table .trend-up {
+  color: #61d800;
+}
+
+.table-fullscreen-table .trend-down {
+  color: #fd625e;
+}
+
+.table-fullscreen-table .trend-neutral {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── 4K scaling — for very large screens ── */
+@media (min-width: 2560px) {
+  .table-fullscreen-table {
+    font-size: 22px;
+  }
+
+  .table-fullscreen-table thead th {
+    font-size: 19px;
+    padding: 22px 28px;
+  }
+
+  .table-fullscreen-table tbody td {
+    font-size: 22px;
+    padding: 20px 28px;
+  }
+
+  .table-fullscreen-title {
+    font-size: 1.4rem;
+  }
+
+  .table-fullscreen-close-btn {
+    padding: 12px 26px;
+    font-size: 1rem;
+  }
+}
+
+/* ── Light theme overrides for fullscreen overlay ── */
+body.light-theme .table-fullscreen-overlay {
+  background: rgba(240, 242, 245, 0.98);
+}
+
+body.light-theme .table-fullscreen-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 247, 250, 0.95));
+  border-bottom-color: rgba(212, 160, 23, 0.2);
+}
+
+body.light-theme .table-fullscreen-title {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+body.light-theme .table-fullscreen-table thead th {
+  background: rgba(240, 242, 245, 0.98);
+  color: rgba(0, 0, 0, 0.75);
+  border-bottom-color: rgba(212, 160, 23, 0.3);
+}
+
+body.light-theme .table-fullscreen-table tbody td {
+  color: rgba(0, 0, 0, 0.7);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .table-fullscreen-table tbody tr:nth-child(odd) {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+body.light-theme .table-fullscreen-table tbody tr:nth-child(even) {
+  background: rgba(17, 141, 255, 0.025);
+}
+
+body.light-theme .table-fullscreen-table tbody tr:hover td {
+  background: rgba(212, 160, 23, 0.06);
+  color: rgba(0, 0, 0, 0.9);
+}
+
+body.light-theme .table-fullscreen-table .sticky-col {
+  background: rgba(255, 255, 255, 0.96);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+body.light-theme .table-fullscreen-table .category-cell {
+  background: rgba(212, 160, 23, 0.06) !important;
+  color: #8b6914;
+}
+
+/* ========================================================================
+   FULLSCREEN TOGGLE BUTTON — Prominent CTA in the export bar
+   ======================================================================== */
+.btn-fullscreen-toggle {
+  margin-left: auto;
+  border-color: rgba(17, 141, 255, 0.4) !important;
+  background: linear-gradient(135deg, rgba(17, 141, 255, 0.15), rgba(17, 141, 255, 0.05)) !important;
+  color: #118dff !important;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 12px rgba(17, 141, 255, 0.2);
+}
+
+.btn-fullscreen-toggle:hover {
+  border-color: rgba(17, 141, 255, 0.65) !important;
+  background: linear-gradient(135deg, rgba(17, 141, 255, 0.28), rgba(17, 141, 255, 0.1)) !important;
+  color: #4dabff !important;
+  box-shadow: 0 0 20px rgba(17, 141, 255, 0.2), inset 0 0 12px rgba(17, 141, 255, 0.05);
+  transform: translateY(-1px);
+}
+
+.btn-fullscreen-toggle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-fullscreen-toggle i {
+  font-size: 0.95rem;
+}
+
+/* Light theme */
+body.light-theme .btn-fullscreen-toggle {
+  border-color: rgba(17, 141, 255, 0.35) !important;
+  background: linear-gradient(135deg, rgba(17, 141, 255, 0.1), rgba(17, 141, 255, 0.03)) !important;
+  color: #0b6fd4 !important;
+  text-shadow: none;
+}
+
+body.light-theme .btn-fullscreen-toggle:hover {
+  border-color: rgba(17, 141, 255, 0.55) !important;
+  background: linear-gradient(135deg, rgba(17, 141, 255, 0.18), rgba(17, 141, 255, 0.08)) !important;
+  color: #0a5ab5 !important;
+  box-shadow: 0 0 12px rgba(17, 141, 255, 0.1);
+}
+
+/* ========================================================================
+   FULLSCREEN DASHBOARD DETAIL TABLE — Enhanced Power BI-style
+   Traffic-light badges, hover effects, colored backgrounds
+   ======================================================================== */
+
+/* Enhanced detail table inside fullscreen dashboard */
+.debi-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.debi-detail-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.debi-detail-table thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 0.65rem;
+  background: rgba(0,0,0,0.5);
+  border-bottom: 2px solid rgba(212,160,23,0.2);
+  white-space: nowrap;
+}
+
+.debi-detail-table thead th:nth-child(2),
+.debi-detail-table thead th:nth-child(3),
+.debi-detail-table thead th:nth-child(4),
+.debi-detail-table thead th:nth-child(5) {
+  text-align: right;
+}
+
+.debi-detail-table thead th:nth-child(6) {
+  text-align: center;
+}
+
+.debi-detail-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.2s ease;
+}
+
+.debi-detail-table tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.015);
+}
+
+.debi-detail-table tbody tr:hover {
+  background: rgba(17,141,255,0.08);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.debi-detail-table tbody tr:hover td {
+  color: rgba(255,255,255,0.9);
+}
+
+.debi-detail-table tbody tr:hover td:first-child {
+  color: #118dff;
+}
+
+.debi-detail-table td {
+  padding: 10px 14px;
+  color: rgba(255,255,255,0.65);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  transition: all 0.2s ease;
+}
+
+.debi-detail-table td:nth-child(2),
+.debi-detail-table td:nth-child(3),
+.debi-detail-table td:nth-child(4),
+.debi-detail-table td:nth-child(5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.debi-detail-table td:nth-child(6) {
+  text-align: center;
+}
+
+/* S1 cell with blue background */
+.debi-detail-table .debi-td-s1 {
+  background: rgba(17,141,255,0.1);
+  border-radius: 4px;
+  color: #64b5f6;
+  padding: 6px 12px;
+}
+
+/* S2 cell with teal background */
+.debi-detail-table .debi-td-s2 {
+  background: rgba(0,183,195,0.1);
+  border-radius: 4px;
+  color: #4dd0e1;
+  padding: 6px 12px;
+}
+
+/* Department name cell */
+.debi-detail-table .debi-td-dept {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.debi-detail-table .debi-td-dept i {
+  margin-right: 6px;
+  font-size: 0.8rem;
+}
+
+/* Traffic-light KPI badges in table */
+.debi-traffic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.debi-detail-table tbody tr:hover .debi-traffic-badge {
+  transform: scale(1.05);
+}
+
+/* Light theme overrides for fullscreen detail table */
+body.light-theme .debi-detail-table thead th {
+  background: rgba(240,242,245,0.98);
+  color: rgba(0,0,0,0.6);
+  border-bottom-color: rgba(0,0,0,0.1);
+}
+
+body.light-theme .debi-detail-table td {
+  color: rgba(0,0,0,0.6);
+}
+
+body.light-theme .debi-detail-table .debi-td-dept {
+  color: #1a1a1a;
+}
+
+body.light-theme .debi-detail-table tbody tr:nth-child(even) {
+  background: rgba(0,0,0,0.02);
+}
+
+body.light-theme .debi-detail-table tbody tr:hover {
+  background: rgba(17,141,255,0.06);
+}
+
+body.light-theme .debi-detail-table tbody tr:hover td {
+  color: rgba(0,0,0,0.85);
+}
+
+body.light-theme .debi-detail-table .debi-td-s1 {
+  background: rgba(17,141,255,0.08);
+  color: #1565c0;
+}
+
+body.light-theme .debi-detail-table .debi-td-s2 {
+  background: rgba(0,183,195,0.08);
+  color: #00838f;
+}
+
+/* ========================================================================
+   EXECUTIVE TABLE TOOLBAR — Filter buttons and controls
+   ======================================================================== */
+.exec-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.exec-filter-btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+}
+
+.exec-filter-btn.active {
+  background: rgba(212,160,23,0.12);
+  border-color: rgba(212,160,23,0.35);
+  color: #d4a017;
+  box-shadow: 0 0 8px rgba(212,160,23,0.1);
+}
+
+.exec-filter-btn i {
+  font-size: 0.65rem;
+}
+
+.exec-sort-btn:hover {
+  background: rgba(255,255,255,0.08) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+  color: #d4a017 !important;
+}
+
+.exec-dept-select option {
+  background: #111827;
+  color: #e0e0e0;
+}
+
+/* Light theme for toolbar */
+body.light-theme .exec-filter-btn {
+  border-color: rgba(0,0,0,0.08);
+  background: rgba(0,0,0,0.03);
+  color: rgba(0,0,0,0.55);
+}
+
+body.light-theme .exec-filter-btn:hover {
+  background: rgba(0,0,0,0.06);
+  border-color: rgba(0,0,0,0.15);
+  color: rgba(0,0,0,0.8);
+}
+
+body.light-theme .exec-filter-btn.active {
+  background: rgba(212,160,23,0.08);
+  border-color: rgba(212,160,23,0.3);
+  color: #b8860b;
+}

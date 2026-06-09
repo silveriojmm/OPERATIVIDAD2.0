@@ -1,0 +1,731 @@
+/* ========================================================================
+   header.css — Header, premium title, logo wrapper, marquee
+   Source: Sections 7-8 + Section 0 premium header parts
+   ======================================================================== */
+
+/* ========================================================================
+   0. MIGRATED INLINE STYLES — Originally from index.html <style> block
+   Task ID: 5a — Moved for maintainability and proper caching
+   NOTE: These rules come FIRST so that later sections can override them,
+   preserving the original cascade order (inline <style> was before <link>).
+   ======================================================================== */
+/* ===== PREMIUM HEADER TITLE ANIMATIONS ===== */
+/* titlePremiumGlow removed — logos should not have colored shadows on dark background */
+/* .header-title-premium — REMOVED: replaced by dynamic gradient version in Section DYNAMIC HEADER */
+/* .header-title-premium::after — REMOVED: replaced by dynamic gradient version */
+#header .header-decorative-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,160,23,0.4), rgba(17,141,255,0.3), rgba(166,105,194,0.3), rgba(212,160,23,0.4), transparent);
+  margin: 6px auto;
+  max-width: 600px;
+  animation: headerBorderGlow 3s ease-in-out infinite;
+}
+/* .header-subtitle-premium — REMOVED: replaced by dynamic version in Section DYNAMIC HEADER */
+/* Premium header background — REMOVED: replaced by dynamic gradient in Section DYNAMIC HEADER */
+/* Color-coded export buttons */
+/* .modal-overlay base and .active defined in Section 23 — removed duplicate from Section 0 */
+/* .modal-content.modal-lg animation defined in Section 23 — removed duplicate from Section 0 */
+/* ===== HEADER LOGO WRAPPER — Seamless, No Border/Clipping ===== */
+.header-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.3s ease;
+  box-shadow: none;
+  overflow: visible;
+}
+.header-logo-wrapper:hover {
+  background: transparent;
+  transform: scale(1.03);
+}
+.header-logo-wrapper .header-logo {
+  height: 105px !important;
+  width: auto !important;
+  object-fit: contain;
+  filter: none;
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+}
+/* Base .kpi-metric-card is defined in Section 34 */
+/* Animated gradient overlay for each card */
+/* Shimmer sweep on hover */
+/* Color variants for KPI metric sub-elements */
+/* Base sizing defined in Section 30 */
+/* Fullscreen header/body/footer defined in Section 24 */
+/* Only border-radius additions from original inline styles: */
+/* Defined in Section 22 — removed duplicate from Section 0 */
+/* Base .glass-card-premium defined in Section 30 — removed duplicate from Section 0 */
+/* Defined in Section 30 — removed duplicate from Section 0 */
+/* Defined in Section 24 — removed duplicate from Section 0 */
+/* ========================================================================
+   7. MARQUEE TICKER — Live ticker bar with gradient overlay
+   ======================================================================== */
+#marquee-bar {
+  position: relative;
+  background: #000000;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.2), rgba(17, 141, 255, 0.15), rgba(212, 160, 23, 0.2), transparent) 1;
+  padding: 6px 0;
+  overflow: hidden;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#marquee-bar::before,
+#marquee-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 60px; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+#marquee-bar::before {
+  left: 0;
+  background: linear-gradient(90deg, #000000, transparent);
+}
+#marquee-bar::after {
+  right: 0;
+  background: linear-gradient(270deg, #000000, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  animation: marqueeScroll 40s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+.marquee-item i { font-size: 0.7rem; }
+.marquee-item .marquee-alert { color: var(--accent-red); font-weight: 700; }
+.marquee-item .marquee-success { color: var(--accent-green); font-weight: 700; }
+/* ========================================================================
+   8. HEADER — Premium sticky header with animated gradient border
+   ======================================================================== */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* background removed — replaced by dynamic gradient in Section DYNAMIC HEADER */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  transition: box-shadow var(--transition-base), padding var(--transition-base);
+}
+/* Animated gradient border at bottom */
+#header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent, var(--accent-blue), var(--accent-gold),
+    var(--accent-purple), var(--accent-teal), transparent
+  );
+  background-size: 200% 100%;
+  animation: gradientShift 6s linear infinite;
+  opacity: 0.8;
+}
+/* Compact state when scrolled */
+#header.scrolled {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  padding: 8px 0;
+}
+#header.scrolled .header-logo {
+  height: 56px;
+  filter: none;
+}
+#header.scrolled .header-title-premium {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+#header.scrolled .header-subtitle-premium {
+  font-size: 0.75rem;
+}
+#header.scrolled .header-decorative-line {
+  max-width: 250px;
+  opacity: 0.5;
+}
+#header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-logo {
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+  filter: none;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.header-logo:hover {
+  transform: scale(1.03);
+  filter: none;
+}
+.header-center {
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.header-right-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+/* .header-desc — REMOVED: replaced by premium version in Section DYNAMIC HEADER */
+.header-date-range {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(97, 216, 0, 0.1);
+  border: 1px solid rgba(97, 216, 0, 0.2);
+  color: var(--accent-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+.status-pill:hover {
+  background: rgba(97, 216, 0, 0.15);
+  border-color: rgba(97, 216, 0, 0.35);
+}
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  display: inline-block;
+  animation: statusPulse 2s infinite;
+  box-shadow: 0 0 6px var(--accent-green);
+}
+/* Icon Buttons */
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.icon-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  box-shadow: var(--shadow-glow-blue);
+  transform: translateY(-1px);
+}
+.icon-btn:active { transform: translateY(0) scale(0.95); }
+.icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(17, 141, 255, 0.3) 10%, transparent 10.01%);
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.icon-btn:active::after {
+  transform: scale(0);
+  opacity: 1;
+  transition: 0s;
+}
+/* Notification count badge */
+.notif-count {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  min-width: 18px; height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 0 8px rgba(253, 98, 94, 0.5);
+  animation: pulseBadge 2s infinite;
+  pointer-events: none;
+}
+/* Sheets Status */
+.sheets-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sheets-status i { color: var(--accent-green); font-size: 0.7rem; }
+.sheets-status.connected i { color: var(--accent-green); }
+.sheets-status.disconnected i { color: var(--accent-red); }
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-badge {
+  background: rgba(97, 216, 0, 0.15);
+  color: var(--accent-green);
+  border: 1px solid rgba(97, 216, 0, 0.3);
+  font-size: 0.7rem;
+}
+.clock {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.05);
+}
+
+/* ========================================================================
+   CATEGORY NAVIGATION TABS — Horizontal bar below header
+   ======================================================================== */
+.category-nav {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: #060a12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.category-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(212, 160, 23, 0.15),
+    rgba(17, 141, 255, 0.1),
+    rgba(212, 160, 23, 0.15),
+    transparent
+  );
+}
+.category-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.category-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab buttons */
+.category-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary, #b0b0b0);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+.category-nav-tab i {
+  font-size: 0.75rem;
+  transition: color 0.25s ease;
+}
+.category-nav-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e0e0e0;
+  transform: translateY(-1px);
+}
+.category-nav-tab:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Active tab — color per category */
+.category-nav-tab.active[data-category="ALL"] {
+  background: rgba(212, 160, 23, 0.12);
+  border-color: rgba(212, 160, 23, 0.35);
+  color: #d4a017;
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.15);
+}
+.category-nav-tab.active[data-category="ALL"] i { color: #d4a017; }
+
+.category-nav-tab.active[data-category="OPERACIONES"] {
+  background: rgba(17, 141, 255, 0.12);
+  border-color: rgba(17, 141, 255, 0.35);
+  color: #118dff;
+  box-shadow: 0 0 12px rgba(17, 141, 255, 0.15);
+}
+.category-nav-tab.active[data-category="OPERACIONES"] i { color: #118dff; }
+
+.category-nav-tab.active[data-category="INVESTIGACIONES"] {
+  background: rgba(166, 105, 194, 0.12);
+  border-color: rgba(166, 105, 194, 0.35);
+  color: #a669c2;
+  box-shadow: 0 0 12px rgba(166, 105, 194, 0.15);
+}
+.category-nav-tab.active[data-category="INVESTIGACIONES"] i { color: #a669c2; }
+
+.category-nav-tab.active[data-category="SEGURIDAD"] {
+  background: rgba(0, 183, 195, 0.12);
+  border-color: rgba(0, 183, 195, 0.35);
+  color: #00b7c3;
+  box-shadow: 0 0 12px rgba(0, 183, 195, 0.15);
+}
+.category-nav-tab.active[data-category="SEGURIDAD"] i { color: #00b7c3; }
+
+.category-nav-tab.active[data-category="ADMINISTRATIVO"] {
+  background: rgba(212, 160, 23, 0.12);
+  border-color: rgba(212, 160, 23, 0.35);
+  color: #d4a017;
+  box-shadow: 0 0 12px rgba(212, 160, 23, 0.15);
+}
+.category-nav-tab.active[data-category="ADMINISTRATIVO"] i { color: #d4a017; }
+
+/* Separator between categories and monitoring */
+.category-nav-separator {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Monitoring tab — special style with pulse */
+.category-nav-tab.monitoring-tab {
+  background: rgba(17, 141, 255, 0.06);
+  border-color: rgba(17, 141, 255, 0.2);
+  color: #5ea8ff;
+}
+.category-nav-tab.monitoring-tab i {
+  color: #5ea8ff;
+  animation: monitoringPulse 2s ease-in-out infinite;
+}
+.category-nav-tab.monitoring-tab:hover {
+  background: rgba(17, 141, 255, 0.12);
+  border-color: rgba(17, 141, 255, 0.35);
+  color: #118dff;
+  box-shadow: 0 0 16px rgba(17, 141, 255, 0.2);
+}
+
+@keyframes monitoringPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Responsive: collapse to icons only on small screens */
+@media (max-width: 768px) {
+  .category-nav-tab span {
+    display: none;
+  }
+  .category-nav-tab {
+    padding: 7px 10px;
+    font-size: 0;
+  }
+  .category-nav-tab i {
+    font-size: 1rem;
+  }
+  .category-nav-inner {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .category-nav-separator {
+    height: 20px;
+    margin: 0 3px;
+  }
+}
+
+/* Light theme adjustments */
+.theme-light .category-nav {
+  background: #f0f2f5;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+.theme-light .category-nav::after {
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(212, 160, 23, 0.2),
+    rgba(17, 141, 255, 0.15),
+    rgba(212, 160, 23, 0.2),
+    transparent
+  );
+}
+.theme-light .category-nav-tab {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #555;
+}
+.theme-light .category-nav-tab:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.15);
+  color: #333;
+}
+
+/* ========================================================================
+   DYNAMIC HEADER — Animated gradient background, modern title, color line
+   ======================================================================== */
+
+/* ===== DYNAMIC HEADER — Matches footer black tone ===== */
+#header {
+  background: #000000;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+#header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(17,141,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 0%, rgba(0,183,195,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#header .header-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== MODERN TITLE — Animated gradient matching header color line ===== */
+.header-title-premium {
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 8px 0 6px;
+  text-align: center;
+  background: linear-gradient(90deg, #CE1126, #ffffff, #002D62, #CE1126, #ffffff, #002D62);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: headerTitleFlagFlow 4s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(206,17,38,0.2)) drop-shadow(0 0 24px rgba(0,45,98,0.15));
+  display: inline-block;
+}
+
+@keyframes headerTitleFlagFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* Color-changing SISTEMA word — REMOVED, replaced by DR flag wave */
+.title-sistema-color {
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes sistemaColorShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 200% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+@keyframes titleShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Third subheader in blue — MUCH BIGGER */
+.header-desc-blue {
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+  color: #118dff;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 6px 0 4px;
+  font-weight: 800;
+  text-shadow: 0 0 18px rgba(17,141,255,0.3), 0 1px 4px rgba(0,0,0,0.4);
+  line-height: 1.3;
+}
+
+.header-desc {
+  font-size: clamp(0.78rem, 1.5vw, 1rem);
+  color: #118dff;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+/* ===== COLOR-CHANGING LINE BELOW HEADER — Dominican Republic flag colors ===== */
+.header-color-line {
+  height: 3px;
+  background: linear-gradient(90deg, #CE1126, #ffffff, #002D62, #CE1126, #ffffff, #002D62);
+  background-size: 200% 100%;
+  animation: colorLineFlow 4s linear infinite;
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes colorLineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* ========================================================================
+   ENHANCED HEADER ANIMATIONS — Corporate-logo animated title
+   Task ID: 1 — More prominent GESTIÓN, subtler DE OPERATIVIDAD, animated subtitle
+   ======================================================================== */
+
+/* ===== ENHANCED .title-sistema-color — NO LONGER ANIMATED, plain white ===== */
+.title-sistema-color.title-animated-main {
+  font-size: inherit;
+  color: #ffffff;
+  filter: none;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+
+/* Shimmer sweep — REMOVED for plain text */
+.title-animated-main::after {
+  display: none;
+}
+
+/* Pulsing glow — REMOVED */
+.title-animated-main::before {
+  display: none;
+}
+
+/* ===== 2. NEW .title-animated-secondary — "DE OPERATIVIDAD" ===== */
+/* Subtler animated gradient: gold → teal, slower, slight glow */
+.title-animated-secondary {
+  background: linear-gradient(90deg, #d4a017, #c9952e, #7eb8a0, #00b7c3, #5ecca8, #d4a017);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: secondaryColorShift 14s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(212,160,23,0.2)) drop-shadow(0 0 16px rgba(0,183,195,0.1));
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes secondaryColorShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 300% 50%; }
+  100% { background-position: 600% 50%; }
+}
+
+/* ===== 3. ENHANCED .header-desc-blue — Subtle color shift + shadow pulse ===== */
+.header-desc-blue {
+  animation: subtitleColorShift 10s ease-in-out infinite, subtitleShadowPulse 4s ease-in-out infinite;
+}
+
+@keyframes subtitleColorShift {
+  0%, 100% { color: #118dff; }
+  20% { color: #2e9fff; }
+  40% { color: #00b7c3; }
+  60% { color: #2e9fff; }
+  80% { color: #4db8ff; }
+}
+
+@keyframes subtitleShadowPulse {
+  0%, 100% { text-shadow: 0 0 14px rgba(17,141,255,0.25), 0 1px 4px rgba(0,0,0,0.4); }
+  50% { text-shadow: 0 0 28px rgba(17,141,255,0.5), 0 0 48px rgba(0,183,195,0.2), 0 1px 4px rgba(0,0,0,0.4); }
+}
+
+/* ===== 4. ENHANCED .monitoring-title-animated — Match corporate gradient style ===== */
+.monitoring-title-animated {
+  background: linear-gradient(90deg, #d4a017, #ff8c42, #a669c2, #118dff, #00b7c3, #d4a017);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: monitoringGradientShift 6s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(212,160,23,0.35)) drop-shadow(0 0 20px rgba(17,141,255,0.15));
+  font-weight: 900;
+}
+
+@keyframes monitoringGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 300% 50%; }
+  100% { background-position: 600% 50%; }
+}
+
+/* SCROLLED STATE OVERRIDES — Keep animations but reduce size */
+#header.scrolled .title-sistema-color.title-animated-main {
+  font-size: inherit;
+  filter: none;
+}
+
+#header.scrolled .title-animated-secondary {
+  filter: none;
+}
+
+#header.scrolled .title-animated-main::before {
+  display: none;
+}
+
+#header.scrolled .title-animated-main::after {
+  display: none;
+}

@@ -1,0 +1,189 @@
+/* ========================================================================
+   footer.css — Footer premium
+   Source: Section 22
+   ======================================================================== */
+
+/* ===== FOOTER PREMIUM — Improved distribution, centered, larger ===== */
+.footer-premium {
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 40px 0 28px;
+  position: relative;
+  z-index: 10;
+}
+/* Animated gradient top border */
+.footer-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(212, 160, 23, 0.5),
+    rgba(17, 141, 255, 0.4),
+    rgba(166, 105, 194, 0.4),
+    rgba(0, 183, 195, 0.3),
+    rgba(212, 160, 23, 0.5),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: gradientShift 6s linear infinite;
+  opacity: 0.8;
+}
+/* Footer grid: logos flanking centered content */
+.footer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.footer-logo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 80px;
+}
+.footer-logo-col img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+  box-shadow: none;
+}
+.footer-logo-col img:hover {
+  opacity: 1;
+  transform: scale(1.03);
+  filter: none;
+}
+.footer-center-col {
+  text-align: center;
+  flex: 1;
+  min-width: 280px;
+  max-width: 600px;
+  padding: 0 20px;
+}
+.footer-center-col .fc-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #d4a017;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.footer-center-col .fc-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 12px;
+  letter-spacing: 0.6px;
+}
+.footer-center-col .fc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 22px;
+  border-radius: 20px;
+  background: rgba(97, 216, 0, 0.1);
+  border: 1px solid rgba(97, 216, 0, 0.2);
+  color: #61d800;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 12px rgba(97, 216, 0, 0.15);
+}
+.footer-center-col .fc-copy {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 6px;
+}
+.footer-center-col .fc-version {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.25);
+  margin-top: 3px;
+}
+.footer-bottom-bar {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  text-align: center;
+}
+.footer-bottom-bar .fb-version,
+.footer-bottom-bar .fb-timestamp {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.5px;
+}
+.footer-bottom-bar .fb-left,
+.footer-bottom-bar .fb-right {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.22);
+  letter-spacing: 0.3px;
+}
+.footer-bottom-bar .fb-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.28);
+}
+.footer-bottom-bar .fb-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 6px rgba(97, 216, 0, 0.5);
+  animation: statusPulse 2s infinite;
+}
+.footer-gradient-line {
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, transparent, rgba(212,160,23,0.3), rgba(17,141,255,0.2), rgba(166,105,194,0.2), rgba(212,160,23,0.3), transparent);
+  background-size: 200% 100%;
+  animation: gradientShift 8s linear infinite;
+  opacity: 0.4;
+  border-radius: 2px;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer-grid {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  .footer-logo-col img {
+    height: 56px;
+  }
+  .footer-center-col {
+    padding: 0 12px;
+    max-width: 100%;
+  }
+  .footer-center-col .fc-title {
+    font-size: 0.85rem;
+  }
+  .footer-center-col .fc-subtitle {
+    font-size: 0.72rem;
+  }
+  .footer-bottom-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+
+
+
+
+
+
+

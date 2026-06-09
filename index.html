@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GESTIÓN DE OPERATIVIDAD — DIRECCIÓN CENTRAL DE ANÁLISIS Y DOCUMENTACIÓN DELICTIVA, P.N.</title>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="Dashboard Ejecutivo de Inteligencia Policial — Direccion Central de Analisis y Documentacion Delictiva, P.N. Sistema de monitoreo operacional en tiempo real.">
+<meta name="keywords" content="Policia Nacional Dominicana, DN Z45, operatividad, dashboard, inteligencia policial, Distrito Nacional">
+<meta name="author" content="Policia Nacional Dominicana — Direccion Central DN Z45">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dnz45.gob.do/">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:title" content="Operatividad DN Z45 — Centro de Comando Tactico">
+<meta property="og:description" content="Sistema de Monitoreo Operacional — Policia Nacional Dominicana. Dashboard ejecutivo de inteligencia policial en tiempo real.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_DO">
+<meta property="og:site_name" content="DN Z45 Dashboard">
+
+<!-- Preconnect for performance -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+<!-- ===== CSS STYLESHEETS ===== -->
+<!-- Core: Variables, Reset, Loading -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/loading.css">
+<!-- Layout: Header, Sidebar, Footer -->
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/footer.css">
+<!-- Components: Filters, Cards, Charts, Tables -->
+<link rel="stylesheet" href="css/filters.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/tables.css">
+<!-- Overlays: Modals, Monitoring Center, Incidence -->
+<link rel="stylesheet" href="css/modals.css">
+<link rel="stylesheet" href="css/monitoring.css">
+<link rel="stylesheet" href="css/incidence.css">
+<!-- Utilities & Enhancements -->
+<link rel="stylesheet" href="css/utilities.css">
+<link rel="stylesheet" href="css/enhancements.css">
+<!-- Responsive (must be last CSS) -->
+<link rel="stylesheet" href="css/presentation.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- ===== EXTERNAL LIBRARIES ===== -->
+<!-- Chart.js — Required for all chart visualizations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<!-- FontAwesome — Icons throughout the dashboard -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- PptxGenJS — PowerPoint export (deferred) -->
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+<!-- SheetJS — Excel import/export (deferred) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<!-- html2canvas — PDF/image export (deferred) -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<!-- jsPDF — PDF document generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+
+<noscript>
+  <div style="position:fixed;inset:0;background:#0a0e17;color:#e8e8e8;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;text-align:center;padding:2rem;z-index:99999">
+    <div>
+      <h1 style="font-size:2rem;color:#d4a017;margin-bottom:1rem">JavaScript Requerido</h1>
+      <p style="font-size:1.1rem;color:#b0b0b0;max-width:500px;line-height:1.6">Este dashboard requiere JavaScript para funcionar correctamente. Por favor habilite JavaScript en su navegador y recargue la pagina.</p>
+    </div>
+  </div>
+</noscript>
+
+<!-- ===== PARTICLE CANVAS ===== -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ===== AMBIENT ORBS ===== -->
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="ambient-orb orb-3"></div>
+<div class="ambient-orb orb-4"></div>
+<div class="ambient-orb orb-5"></div>
+<div class="ambient-orb orb-6"></div>
+<div class="ambient-orb orb-7"></div>
+
+<!-- ===== LOADING OVERLAY ===== -->
+<div id="loading-overlay" class="loading-overlay" role="alert" aria-label="Cargando sistema">
+  <div class="loading-content">
+    <div class="loading-shield">
+      <svg width="90" height="90" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" stroke="#d4a017" stroke-width="1.5" fill="none"/>
+        <path d="M9 12l2 2 4-4" stroke="#61d800" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="loading-text" id="loading-text">GESTIÓN DE OPERATIVIDAD</div>
+    <div class="loading-sub">DIRECCIÓN CENTRAL DE ANÁLISIS Y DOCUMENTACIÓN DELICTIVA</div>
+    <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+    <div class="loading-percent" id="loading-percent">0%</div>
+  </div>
+</div>
+
+<!-- ===== LIVE TICKER / MARQUEE BAR ===== -->
+<div id="marquee-bar" role="marquee" aria-label="Informacion en vivo">
+  <div class="marquee-track" id="marquee-track">
+    <span class="marquee-item"><i class="fa-solid fa-satellite-dish" style="color:#118dff"></i> Sistema operativo activo</span>
+    <span class="marquee-item"><i class="fa-solid fa-shield-halved" style="color:#61d800"></i> 9 departamentos</span>
+    <span class="marquee-item"><i class="fa-solid fa-chart-line" style="color:#d4a017"></i> 18 indicadores</span>
+    <span class="marquee-item"><i class="fa-solid fa-bell" style="color:#fd625e"></i> Actualizacion en tiempo real</span>
+    <span class="marquee-item"><i class="fa-solid fa-keyboard" style="color:#a669c2"></i> Presiona ? para atajos</span>
+    <span class="marquee-item"><i class="fa-solid fa-expand" style="color:#00b7c3"></i> Doble clic para expandir</span>
+    <span class="marquee-item" id="marquee-alert-slot"></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><i class="fa-solid fa-satellite-dish" style="color:#118dff"></i> Sistema operativo activo</span>
+    <span class="marquee-item"><i class="fa-solid fa-shield-halved" style="color:#61d800"></i> 9 departamentos</span>
+    <span class="marquee-item"><i class="fa-solid fa-chart-line" style="color:#d4a017"></i> 18 indicadores</span>
+    <span class="marquee-item"><i class="fa-solid fa-bell" style="color:#fd625e"></i> Actualizacion en tiempo real</span>
+    <span class="marquee-item"><i class="fa-solid fa-keyboard" style="color:#a669c2"></i> Presiona ? para atajos</span>
+    <span class="marquee-item"><i class="fa-solid fa-expand" style="color:#00b7c3"></i> Doble clic para expandir</span>
+    <span class="marquee-item" id="marquee-alert-slot2"></span>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container header-inner">
+    <div class="header-left">
+      <div class="header-logo-wrapper">
+        <img src="assets/logos/logo-pn.png" alt="Logo Policia Nacional" class="header-logo" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="header-decorative-line"></div>
+      <h1 class="header-title-premium" id="header-title-premium"></h1>
+      <p class="header-desc-blue" id="header-period">DIRECCIÓN CENTRAL DE ANÁLISIS Y DOCUMENTACIÓN DELICTIVA, P.N.</p>
+      <p class="header-date-range" id="header-date-range"></p>
+      <div class="header-decorative-line"></div>
+    </div>
+    <div class="header-right-logo">
+      <div class="header-logo-wrapper">
+        <img src="assets/logos/logo-adl.png" alt="Logo DCADD" class="header-logo" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</header>
+<div class="header-color-line"></div>
+
+<!-- ===== CATEGORY NAVIGATION TABS ===== -->
+<nav class="category-nav" id="category-nav" role="navigation" aria-label="Navegacion por categoria">
+  <div class="container category-nav-inner">
+    <button class="category-nav-tab active" data-category="ALL" onclick="filterByCategory('ALL')">
+      <i class="fa-solid fa-globe"></i> <span>Todos</span>
+    </button>
+    <button class="category-nav-tab" data-category="OPERACIONES" onclick="filterByCategory('OPERACIONES')">
+      <i class="fa-solid fa-shield-halved"></i> <span>Operaciones</span>
+    </button>
+    <button class="category-nav-tab" data-category="INVESTIGACIONES" onclick="filterByCategory('INVESTIGACIONES')">
+      <i class="fa-solid fa-magnifying-glass"></i> <span>Investigaciones</span>
+    </button>
+    <button class="category-nav-tab" data-category="SEGURIDAD" onclick="filterByCategory('SEGURIDAD')">
+      <i class="fa-solid fa-eye"></i> <span>Seguridad</span>
+    </button>
+    <button class="category-nav-tab" data-category="ADMINISTRATIVO" onclick="filterByCategory('ADMINISTRATIVO')">
+      <i class="fa-solid fa-clipboard-list"></i> <span>Administrativo</span>
+    </button>
+    <div class="category-nav-separator"></div>
+    <button class="category-nav-tab monitoring-tab" onclick="openMonitoringCenter()">
+      <i class="fa-solid fa-satellite-dish"></i> <span>Centro de Monitoreo</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== NOTIFICATION PANEL ===== -->
+<div id="notif-panel" class="notif-panel">
+  <div class="notif-header">
+    <h3><i class="fa-solid fa-bell"></i> <span class="section-title-animated">Centro de Notificaciones</span></h3>
+    <button class="notif-close" onclick="toggleNotifications()" aria-label="Cerrar notificaciones"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="notif-list" id="notif-list"></div>
+  <div class="notif-footer">
+    <button class="btn btn-sm" onclick="clearNotifications()" aria-label="Marcar leidas"><i class="fa-solid fa-check-double"></i> Marcar leidas</button>
+    <button class="btn btn-sm btn-danger" onclick="clearAllNotifications()" aria-label="Limpiar"><i class="fa-solid fa-trash"></i> Limpiar</button>
+  </div>
+</div>
+
+<!-- ===== DEPARTMENT SIDEBAR ===== -->
+<nav class="dept-sidebar" id="dept-sidebar" aria-label="Filtro de departamentos">
+  <div class="dept-sidebar-title">
+    <i class="fa-solid fa-building-shield"></i>
+    <span>Dept.</span>
+  </div>
+  <div class="dept-sidebar-list" id="dept-sidebar-list"></div>
+</nav>
+
+<!-- ===== SIDE PANEL ===== -->
+<aside class="side-panel" id="side-panel" aria-label="Panel de acciones rapidas">
+  <div class="side-panel-info">
+    <div class="sp-clock" id="sp-clock">--:--:--</div>
+    <div class="sp-date" id="sp-date">--</div>
+  </div>
+  <div class="side-panel-divider"></div>
+  <button class="side-panel-btn" onclick="toggleNotifications()" title="Notificaciones" aria-label="Abrir notificaciones">
+    <i class="fa-solid fa-bell"></i>
+    <span class="notif-dot" id="sp-notif-dot" style="display:none"></span>
+    <span class="side-tooltip">Notificaciones</span>
+  </button>
+  <button class="side-panel-btn" onclick="toggleTheme()" title="Tema claro/oscuro" aria-label="Cambiar tema">
+    <i class="fa-solid fa-moon" id="sp-theme-icon"></i>
+    <span class="side-tooltip">Tema</span>
+  </button>
+  <button class="side-panel-btn" onclick="toggleFullscreen()" title="Pantalla completa" aria-label="Pantalla completa">
+    <i class="fa-solid fa-expand"></i>
+    <span class="side-tooltip">Pantalla completa</span>
+  </button>
+  <button class="side-panel-btn monitoring-center-btn" onclick="openMonitoringCenter()" title="Centro de Monitoreo" aria-label="Centro de Monitoreo Operativo">
+    <i class="fa-solid fa-satellite-dish"></i>
+    <span class="side-tooltip">Centro de Monitoreo</span>
+  </button>
+  <div class="side-panel-divider"></div>
+  <button class="side-panel-btn excel-btn" onclick="exportExcel()" title="Exportar Excel" aria-label="Exportar Excel">
+    <i class="fa-solid fa-file-excel"></i>
+    <span class="side-tooltip">Exportar Excel</span>
+  </button>
+  <button class="side-panel-btn pdf-btn" onclick="exportPDF()" title="Exportar PDF" aria-label="Exportar PDF">
+    <i class="fa-solid fa-file-pdf"></i>
+    <span class="side-tooltip">Exportar PDF</span>
+  </button>
+  <button class="side-panel-btn ppt-btn" onclick="generatePPT()" title="Generar PPT" aria-label="Generar PPT">
+    <i class="fa-solid fa-file-powerpoint"></i>
+    <span class="side-tooltip">Generar PPT</span>
+  </button>
+  <div class="side-panel-divider"></div>
+  <button class="side-panel-btn" onclick="printReport()" title="Imprimir" aria-label="Imprimir" style="border-color:rgba(0,183,195,0.3);color:#00b7c3">
+    <i class="fa-solid fa-print"></i>
+    <span class="side-tooltip">Imprimir</span>
+  </button>
+  <button class="side-panel-btn" onclick="openReportModal()" title="Generar Reporte" aria-label="Generar Reporte" style="border-color:rgba(212,160,23,0.3);color:#d4a017">
+    <i class="fa-solid fa-file-lines"></i>
+    <span class="side-tooltip">Generar Reporte</span>
+  </button>
+  <div class="side-panel-divider"></div>
+  <button class="side-panel-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir arriba" aria-label="Ir arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+    <span class="side-tooltip">Ir arriba</span>
+  </button>
+  <button class="side-panel-btn" onclick="showShortcuts()" title="Atajos" aria-label="Atajos de teclado">
+    <i class="fa-solid fa-keyboard"></i>
+    <span class="side-tooltip">Atajos</span>
+  </button>
+</aside>
+
+<!-- Mobile Department Sidebar Toggle -->
+<button class="dept-mobile-toggle" onclick="document.getElementById('dept-sidebar').classList.toggle('mobile-open')" title="Departamentos" aria-label="Mostrar departamentos">
+  <i class="fa-solid fa-building-shield"></i>
+</button>
+
+<!-- Main content wrapper -->
+<main id="main-content">
+
+<!-- ===== ROW 1 — EXECUTIVE SUMMARY BAR ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-gauge-high"></i> Resumen Operativo</div>
+  <div id="exec-summary-bar" class="exec-summary-bar"></div>
+</div>
+<div class="container"><div class="pbi-section-divider"></div></div>
+
+<!-- ===== ROW 2 — DATE FILTER + REFRESH BAR ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-sliders"></i> Filtros y Datos</div>
+  <div class="pbi-filter-refresh-row">
+    <div class="glass-card filter-card">
+      <div class="filter-header">
+        <h3><i class="fa-solid fa-calendar-days"></i> <span class="section-title-animated" id="filter-header-label">Filtro de Periodo Automatico</span> <span id="date-mode-indicator" class="date-mode-badge mode-auto"><i class="fa-solid fa-wand-magic-sparkles"></i> AUTO</span></h3>
+        <button class="btn-auto-reset" onclick="setAutoDates();applyDateFilter()" aria-label="Fechas automaticas" title="Restablecer fechas automaticas (modo AUTO)">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
+        </button>
+      </div>
+      <div class="filter-grid-upgraded">
+        <div class="filter-field">
+          <label><i class="fa-solid fa-calendar"></i> SEMANA 1</label>
+          <div class="date-range-display" id="week1-display">SEMANA 1: -- al --</div>
+          <div class="date-range">
+            <input type="date" id="s1-start" class="premium-date-input">
+            <span class="date-sep">&rarr;</span>
+            <input type="date" id="s1-end" class="premium-date-input">
+          </div>
+        </div>
+        <div class="filter-field">
+          <label><i class="fa-solid fa-calendar-check"></i> SEMANA 2</label>
+          <div class="date-range-display" id="week2-display">SEMANA 2: -- al --</div>
+          <div class="date-range">
+            <input type="date" id="s2-start" class="premium-date-input">
+            <span class="date-sep">&rarr;</span>
+            <input type="date" id="s2-end" class="premium-date-input">
+          </div>
+        </div>
+        <div class="filter-field">
+          <label>&nbsp;</label>
+          <div class="filter-actions-row">
+            <button class="btn-apply-filter" onclick="applyDateFilter(true)" aria-label="Aplicar filtro">
+              <i class="fa-solid fa-check"></i> Aplicar
+            </button>
+            <button class="btn-reset-filter" onclick="setAutoDates();applyDateFilter()" aria-label="Resetear">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="filter-field search-field">
+          <label><i class="fa-solid fa-magnifying-glass"></i> Buscar Indicador</label>
+          <input type="text" id="search-input" placeholder="Buscar..." oninput="searchIndicators()" aria-label="Buscar indicador" class="premium-date-input" style="width:100%;max-width:300px">
+        </div>
+      </div>
+    </div>
+    <div id="refresh-bar" style="border-radius:var(--radius-lg,14px);border:1px solid var(--border,rgba(255,255,255,0.07));">
+      <div class="container refresh-inner" style="flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px;">
+        <span class="refresh-label" id="data-source-label"><i class="fa-solid fa-database"></i> Origen: Datos locales</span>
+        <span class="sheets-connection-icon" id="sheets-connection-icon"><i class="fa-solid fa-circle-xmark" style="color:#fd625e"></i></span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="refresh-sublabel"><i class="fa-solid fa-clock"></i> Ultima actualizacion:</span>
+          <span class="refresh-time" id="last-updated">--</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="refresh-label"><i class="fa-solid fa-satellite-dish"></i> Proxima:</span>
+          <div class="countdown-circular-wrap">
+            <svg class="countdown-circular-svg" viewBox="0 0 44 44" width="44" height="44">
+              <circle class="countdown-circular-bg" cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3"/>
+              <circle class="countdown-circular-progress" id="countdown-circular-progress" cx="22" cy="22" r="18" fill="none" stroke="#d4a017" stroke-width="3" stroke-linecap="round"
+                stroke-dasharray="113.097" stroke-dashoffset="113.097" transform="rotate(-90 22 22)"/>
+            </svg>
+            <span class="countdown-circular-text" id="countdown-text">2:00:00</span>
+          </div>
+          <div class="progress-track" style="flex:1;min-width:60px;"><div class="progress-fill" id="countdown-fill"></div></div>
+        </div>
+        <button class="refresh-btn" onclick="refreshData()" aria-label="Actualizar datos" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-arrows-rotate"></i> Actualizar Datos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 2.5 — KPI SUMMARY METRICS ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll" id="kpi-summary-section">
+  <div class="pbi-row-label"><i class="fa-solid fa-chart-simple"></i> Metricas Clave <button class="section-fullscreen-btn" onclick="toggleSectionFullscreen('kpi-summary-section')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></div>
+  <div class="kpi-summary-grid" id="kpi-summary">
+    <div class="kpi-metric-card card-gold animate-slide-up micro-bounce" data-metric-index="0">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-gold"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="kpi-metric-value val-gold" id="kpi-total-ops">--</div>
+      <div class="kpi-metric-label">Total Operaciones</div>
+      <div class="kpi-metric-trend trend-up" id="kpi-total-trend"><i class="fa-solid fa-arrow-up"></i> --</div>
+    </div>
+    <div class="kpi-metric-card card-blue animate-slide-up micro-bounce" data-metric-index="1">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-blue"><i class="fa-solid fa-scale-balanced"></i></div>
+      <div class="kpi-metric-value val-blue" id="kpi-indenizados">--</div>
+      <div class="kpi-metric-label">Indenizados</div>
+      <div class="kpi-metric-trend trend-neutral" id="kpi-inden-trend"><i class="fa-solid fa-minus"></i> --</div>
+    </div>
+    <div class="kpi-metric-card card-green animate-slide-up micro-bounce" data-metric-index="2">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-green"><i class="fa-solid fa-gun"></i></div>
+      <div class="kpi-metric-value val-green" id="kpi-armas">--</div>
+      <div class="kpi-metric-label">Armas Ocupadas</div>
+      <div class="kpi-metric-trend trend-up" id="kpi-armas-trend"><i class="fa-solid fa-arrow-up"></i> --</div>
+    </div>
+    <div class="kpi-metric-card card-teal animate-slide-up micro-bounce" data-metric-index="3">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-teal"><i class="fa-solid fa-bullseye"></i></div>
+      <div class="kpi-metric-value val-teal" id="kpi-cumplimiento">--</div>
+      <div class="kpi-metric-label">Cumplimiento %</div>
+      <div class="kpi-metric-trend trend-up" id="kpi-cumpl-trend"><i class="fa-solid fa-arrow-up"></i> --</div>
+    </div>
+    <div class="kpi-metric-card card-red animate-slide-up micro-bounce" data-metric-index="4">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-red"><i class="fa-solid fa-handcuffs"></i></div>
+      <div class="kpi-metric-value val-red" id="kpi-detenidos">--</div>
+      <div class="kpi-metric-label">Detenidos Operativos</div>
+      <div class="kpi-metric-trend trend-up" id="kpi-detenidos-trend"><i class="fa-solid fa-arrow-up"></i> --</div>
+    </div>
+    <div class="kpi-metric-card card-purple animate-slide-up micro-bounce" data-metric-index="5">
+      <div class="card-gradient-overlay"></div><div class="card-shimmer"></div>
+      <div class="kpi-metric-icon icon-purple"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+      <div class="kpi-metric-value val-purple" id="kpi-debi">--</div>
+      <div class="kpi-metric-label">Consultas DEBI</div>
+      <div class="kpi-metric-trend trend-neutral" id="kpi-debi-trend"><i class="fa-solid fa-minus"></i> --</div>
+    </div>
+  </div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 3 — PRIORITY INCIDENCES ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll" id="priority-section">
+  <div class="pbi-row-label"><i class="fa-solid fa-triangle-exclamation"></i> Incidencias Prioritarias</div>
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-icon pulse-alert"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h2 class="section-title">INCIDENCIAS PRIORITARIAS OPERACIONALES</h2>
+    </div>
+    <span class="section-badge" id="priority-count-badge">18</span>
+    <button class="section-fullscreen-btn" onclick="toggleSectionFullscreen('priority-section')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
+  </div>
+  <div class="category-chips" id="category-chips" role="group" aria-label="Filtrar por categoria"></div>
+  <div class="priority-grid-top" id="priority-grid-top"></div>
+  <div class="priority-grid-bottom" id="priority-grid-bottom"></div>
+  <div class="priority-grid" id="priority-grid" style="display:none"></div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 4 — CHARTS SECTION ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-chart-column"></i> Visualizaciones</div>
+  <div class="section-header collapsible" onclick="toggleSection('charts-body',this)">
+    <div class="section-title-group">
+      <div class="section-icon chart-icon"><i class="fa-solid fa-chart-column"></i></div>
+      <h2 class="section-title">ANALISIS Y VISUALIZACIONES</h2>
+    </div>
+    <button class="section-fullscreen-btn" onclick="event.stopPropagation();toggleSectionFullscreen('charts-body')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
+    <span class="chevron">&#9660;</span>
+  </div>
+  <div class="section-body" id="charts-body">
+    <div class="chart-tabs" id="chart-tabs" role="tablist" aria-label="Tipos de graficos">
+      <button class="chart-tab active" role="tab" data-chart="comparison" onclick="switchChart('comparison')"><i class="fa-solid fa-chart-bar"></i> <span>Comparacion</span></button>
+      <button class="chart-tab" role="tab" data-chart="performance" onclick="switchChart('performance')"><i class="fa-solid fa-chart-line"></i> <span>Rendimiento</span></button>
+      <button class="chart-tab" role="tab" data-chart="distribution" onclick="switchChart('distribution')"><i class="fa-solid fa-chart-pie"></i> <span>Distribucion</span></button>
+      <button class="chart-tab" role="tab" data-chart="trend" onclick="switchChart('trend')"><i class="fa-solid fa-chart-area"></i> <span>Tendencia</span></button>
+      <button class="chart-tab" role="tab" data-chart="radar" onclick="switchChart('radar')"><i class="fa-solid fa-diagram-project"></i> <span>Radar</span></button>
+      <button class="chart-tab" role="tab" data-chart="polar" onclick="switchChart('polar')"><i class="fa-solid fa-compass"></i> <span>Polar</span></button>
+      <button class="chart-tab" role="tab" data-chart="scatter" onclick="switchChart('scatter')"><i class="fa-solid fa-braille"></i> <span>Dispersion</span></button>
+    </div>
+    <div class="charts-container">
+      <div class="chart-view active" id="chart-view-comparison"><div class="glass-card chart-card"><h3><i class="fa-solid fa-chart-bar" style="color:#118dff"></i> <span class="section-title-animated">Comparacion Semana 1 vs Semana 2</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-comparison')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-bar"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-performance"><div class="glass-card chart-card"><h3><i class="fa-solid fa-chart-line" style="color:#00b7c3"></i> <span class="section-title-animated">Rendimiento por Departamento</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-performance')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-line"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-distribution"><div class="glass-card chart-card"><h3><i class="fa-solid fa-chart-pie" style="color:#a669c2"></i> <span class="section-title-animated">Distribucion por Categoria</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-distribution')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-donut"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-trend"><div class="glass-card chart-card"><h3><i class="fa-solid fa-chart-area" style="color:#61d800"></i> <span class="section-title-animated">Tendencia Operacional</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-trend')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-area"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-radar"><div class="glass-card chart-card"><h3><i class="fa-solid fa-diagram-project" style="color:#d4a017"></i> <span class="section-title-animated">Radar Departamental</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-radar')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-radar"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-polar"><div class="glass-card chart-card"><h3><i class="fa-solid fa-compass" style="color:#00b7c3"></i> <span class="section-title-animated">Polar Area Departamental</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-polar')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-polar"></canvas></div></div></div>
+      <div class="chart-view" id="chart-view-scatter"><div class="glass-card chart-card"><h3><i class="fa-solid fa-braille" style="color:#fd625e"></i> <span class="section-title-animated">Dispersion S1 vs S2</span><button class="chart-fullscreen-btn" onclick="toggleChartFullscreen('chart-view-scatter')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button></h3><div class="chart-container"><canvas id="chart-scatter"></canvas></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 5 — RANKING + HEATMAP ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-ranking-star"></i> Ranking y Mapa de Calor</div>
+  <div class="pbi-ranking-heatmap">
+    <div>
+      <div class="section-header collapsible" onclick="toggleSection('ranking-body',this)">
+        <div class="section-title-group"><div class="section-icon rank-icon"><i class="fa-solid fa-ranking-star"></i></div><h2 class="section-title">RANKING DE DEPARTAMENTOS</h2></div>
+        <button class="section-fullscreen-btn" onclick="event.stopPropagation();toggleSectionFullscreen('ranking-body')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="section-body" id="ranking-body"><div class="glass-card" style="padding:20px"><div id="ranking-section"></div></div></div>
+    </div>
+    <div>
+      <div class="section-header collapsible" onclick="toggleSection('heatmap-body',this)">
+        <div class="section-title-group"><div class="section-icon heat-icon"><i class="fa-solid fa-fire"></i></div><h2 class="section-title">MAPA DE CALOR OPERACIONAL</h2></div>
+        <button class="section-fullscreen-btn" onclick="event.stopPropagation();toggleSectionFullscreen('heatmap-body')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
+        <span class="chevron">&#9660;</span>
+      </div>
+      <div class="section-body" id="heatmap-body"><div class="glass-card" style="overflow-x:auto"><div id="heatmap-section"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 6 — EXECUTIVE TABLE ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-table-columns"></i> Reporte Ejecutivo</div>
+  <div class="section-header collapsible" onclick="toggleSection('exec-body',this)">
+    <div class="section-title-group"><div class="section-icon table-icon"><i class="fa-solid fa-table-columns"></i></div><h2 class="section-title">REPORTE EJECUTIVO DETALLADO</h2></div>
+    <span class="chevron">&#9660;</span>
+  </div>
+  <div class="section-body" id="exec-body">
+    <div class="export-bar">
+      <button class="btn" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> CSV</button>
+      <button class="btn" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Excel</button>
+      <button class="btn btn-fullscreen-toggle" onclick="toggleTableFullscreen()" title="Pantalla completa"><i class="fa-solid fa-expand"></i> Pantalla Completa</button>
+    </div>
+    <!-- Filter Toolbar for Indicators Table -->
+    <div class="exec-table-toolbar" id="exec-table-toolbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;margin-bottom:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-right:4px"><i class="fa-solid fa-filter"></i> FILTROS:</span>
+        <button class="exec-filter-btn active" data-filter="ALL" onclick="filterExecTable('ALL',this)" title="Mostrar todos"><i class="fa-solid fa-border-all"></i> TODOS</button>
+        <button class="exec-filter-btn" data-filter="OPERACIONES" onclick="filterExecTable('OPERACIONES',this)" title="Operaciones"><i class="fa-solid fa-shield-halved"></i> OPS</button>
+        <button class="exec-filter-btn" data-filter="INVESTIGACIONES" onclick="filterExecTable('INVESTIGACIONES',this)" title="Investigaciones"><i class="fa-solid fa-magnifying-glass"></i> INV.</button>
+        <button class="exec-filter-btn" data-filter="SEGURIDAD" onclick="filterExecTable('SEGURIDAD',this)" title="Seguridad"><i class="fa-solid fa-eye"></i> SEG.</button>
+        <button class="exec-filter-btn" data-filter="ADMINISTRATIVO" onclick="filterExecTable('ADMINISTRATIVO',this)" title="Administrativo"><i class="fa-solid fa-clipboard-list"></i> ADM.</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <select id="exec-dept-select" class="exec-dept-select" onchange="filterExecTableDept(this.value)" title="Seleccionar departamento" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#e0e0e0;font-size:0.8rem;outline:none;cursor:pointer">
+          <option value="ALL">TODOS LOS DEPTOS.</option>
+        </select>
+        <button class="exec-sort-btn" onclick="sortExecTable('asc')" title="Ordenar ascendente" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#b0b0b0;cursor:pointer;font-size:0.8rem"><i class="fa-solid fa-arrow-up-short-wide"></i></button>
+        <button class="exec-sort-btn" onclick="sortExecTable('desc')" title="Ordenar descendente" style="padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#b0b0b0;cursor:pointer;font-size:0.8rem"><i class="fa-solid fa-arrow-down-wide-short"></i></button>
+        <button class="exec-compare-btn" onclick="openIndicatorPresentation()" title="Comparar indicador por departamento - Modo presentacion" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(212,160,23,0.4);background:linear-gradient(135deg,rgba(212,160,23,0.15),rgba(212,160,23,0.05));color:#d4a017;cursor:pointer;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;white-space:nowrap;transition:all 0.2s ease"><i class="fa-solid fa-person-chalkboard"></i> COMPARAR POR DEPTO</button>
+      </div>
+    </div>
+    <div class="glass-card table-card"><div id="executive-report"></div></div>
+  </div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 7 — WEEKLY SNAPSHOT ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-code-compare"></i> Comparacion Semanal</div>
+  <div class="section-header collapsible" onclick="toggleSection('snapshot-body',this)">
+    <div class="section-title-group"><div class="section-icon snap-icon"><i class="fa-solid fa-code-compare"></i></div><h2 class="section-title">COMPARACION SEMANAL DETALLADA</h2></div>
+    <button class="section-fullscreen-btn" onclick="event.stopPropagation();toggleSectionFullscreen('snapshot-body')" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
+    <span class="chevron">&#9660;</span>
+  </div>
+  <div class="section-body" id="snapshot-body"><div class="snapshot-grid" id="snapshot-grid"></div></div>
+</div>
+
+<div class="container"><div class="pbi-section-divider"></div></div>
+<!-- ===== ROW 8 — FILE UPLOAD + GOOGLE SHEETS ===== -->
+<div class="container pbi-row animate-slide-up reveal-on-scroll">
+  <div class="pbi-row-label"><i class="fa-solid fa-cloud-arrow-up"></i> Importar Datos</div>
+  <div class="section-header collapsible" onclick="toggleSection('upload-body',this)">
+    <div class="section-title-group"><div class="section-icon upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><h2 class="section-title">IMPORTAR DATOS EXCEL</h2></div>
+    <span class="chevron">&#9660;</span>
+  </div>
+  <div class="section-body" id="upload-body">
+    <div class="glass-card-premium" style="padding:20px">
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-upload').click()" role="button" tabindex="0" aria-label="Subir archivo Excel">
+        <i class="fa-solid fa-cloud-arrow-up upload-zone-icon"></i>
+        <div class="upload-zone-text">Arrastra tu archivo Excel aqui o haz clic para seleccionar</div>
+        <div class="upload-zone-sub">Formatos: .xlsx, .xls, .csv</div>
+        <input type="file" id="file-upload" accept=".xlsx,.xls,.csv" onchange="handleFileUpload(event)" style="display:none">
+      </div>
+      <div class="upload-info">
+        <p><i class="fa-solid fa-circle-info" style="color:#118dff"></i> Formato: Primera columna = nombre del indicador, luego columnas S1/S2 por departamento.</p>
+        <p>Atajos: <kbd>0</kbd> = Todos, <kbd>1-9</kbd> = C-1 a C-9, <kbd>?</kbd> = Ayuda</p>
+      </div>
+      <div class="sheets-connect-section" style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08)">
+        <label style="display:block;margin-bottom:6px;font-size:13px;color:rgba(255,255,255,0.6)">
+          <i class="fa-solid fa-table" style="color:#0f9d58"></i> Conectar con Google Sheets
+        </label>
+        <div style="display:flex;gap:8px">
+          <input type="url" id="sheets-url" placeholder="https://docs.google.com/spreadsheets/d/..." style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#e0e0e0;font-size:13px;outline:none">
+          <button class="btn btn-primary" onclick="connectGoogleSheets()" style="white-space:nowrap">
+            <i class="fa-solid fa-link"></i> Conectar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PREMIUM FOOTER ===== -->
+<footer class="footer-premium">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo-col">
+        <img src="assets/logos/logo-pn.png" alt="Logo PN" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="footer-center-col">
+        <div class="fc-title">GESTIÓN DE OPERATIVIDAD</div>
+        <div class="fc-subtitle">DIRECCIÓN CENTRAL DE ANÁLISIS Y DOCUMENTACIÓN DELICTIVA, P.N.</div>
+        <div class="fc-status"><span class="status-dot"></span> SISTEMA OPERATIVO</div>
+        <div class="fc-copy">&copy; 2025 Policía Nacional Dominicana</div>
+        <div class="fc-version">v3.0 — Dirección Central de Análisis y Documentación Delictiva</div>
+      </div>
+      <div class="footer-logo-col">
+        <img src="assets/logos/logo-adl.png" alt="Logo DCADD" loading="lazy" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="fb-version">DN Z45 Dashboard v3.0</div>
+      <div class="fb-center"><span class="fb-dot"></span> En línea</div>
+      <div class="fb-timestamp" id="footer-timestamp"></div>
+    </div>
+    <div class="footer-gradient-line"></div>
+  </div>
+</footer>
+
+</main><!-- end #main-content -->
+
+<!-- ===== FULLSCREEN MODAL ===== -->
+<div id="fullscreen-modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeFullscreen()">
+  <div class="modal-content modal-lg" style="max-width:95vw;max-height:95vh;display:flex;flex-direction:column;position:relative;overflow:hidden;">
+    <div class="fullscreen-header">
+      <h3 id="fullscreen-modal-title"><i class="fa-solid fa-expand"></i> <span class="section-title-animated">Vista Completa</span></h3>
+      <button class="modal-close-premium" onclick="closeFullscreen()" title="Cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fullscreen-body" id="fullscreen-content"></div>
+    <div class="fullscreen-footer">
+      <div class="fullscreen-breadcrumb"><i class="fa-solid fa-home"></i> Dashboard <i class="fa-solid fa-chevron-right"></i> <span id="fullscreen-breadcrumb-indicator">Indicador</span></div>
+      <div class="fullscreen-timestamp" id="fullscreen-timestamp"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REPORT GENERATOR MODAL ===== -->
+<div id="report-modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeReportModal()">
+  <div class="modal-content modal-lg">
+    <div class="fullscreen-header">
+      <h3><i class="fa-solid fa-file-lines"></i> <span class="section-title-animated">Generador de Reportes Premium</span></h3>
+      <button class="modal-close-premium" onclick="closeReportModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="report-modal-body">
+      <div class="report-section">
+        <div class="report-section-title"><i class="fa-solid fa-file-export"></i> <span class="section-title-animated">Formato</span></div>
+        <div class="report-options">
+          <button class="report-opt-btn active" data-format="excel" onclick="selectReportFormat('excel',this)"><i class="fa-solid fa-file-excel"></i> Excel</button>
+          <button class="report-opt-btn" data-format="pdf" onclick="selectReportFormat('pdf',this)"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+          <button class="report-opt-btn" data-format="ppt" onclick="selectReportFormat('ppt',this)"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</button>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title"><i class="fa-solid fa-building-shield"></i> <span class="section-title-animated">Departamento</span></div>
+        <div class="report-options" id="report-dept-options">
+          <button class="report-opt-btn active" data-dept="ALL" onclick="selectReportDept('ALL',this)">Todos</button>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title"><i class="fa-solid fa-chart-bar"></i> <span class="section-title-animated">Indicadores</span></div>
+        <div class="report-checkbox-group" id="report-indicator-checks"></div>
+      </div>
+      <button class="report-generate-btn" onclick="generateReport()" aria-label="Generar reporte"><i class="fa-solid fa-wand-magic-sparkles"></i> Generar Reporte</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KEYBOARD SHORTCUTS MODAL ===== -->
+<div id="shortcuts-modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeShortcuts()">
+  <div class="modal-content" style="max-width:500px">
+    <div class="fullscreen-header">
+      <h3><i class="fa-solid fa-keyboard"></i> <span class="section-title-animated">Atajos de Teclado</span></h3>
+      <button class="modal-close-premium" onclick="closeShortcuts()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="padding:20px">
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:0.85rem">
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#d4a017;font-family:monospace">E</kbd><span style="color:#b0b0b0">Exportar Excel</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#fd625e;font-family:monospace">P</kbd><span style="color:#b0b0b0">Exportar PDF</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#d4a017;font-family:monospace">G</kbd><span style="color:#b0b0b0">Generar PPT</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#118dff;font-family:monospace">F</kbd><span style="color:#b0b0b0">Pantalla completa</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#61d800;font-family:monospace">R</kbd><span style="color:#b0b0b0">Actualizar datos</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#a669c2;font-family:monospace">?</kbd><span style="color:#b0b0b0">Mostrar atajos</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#00b7c3;font-family:monospace">T</kbd><span style="color:#b0b0b0">Cambiar tema</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#fd625e;font-family:monospace">Q</kbd><span style="color:#b0b0b0">Imprimir reporte</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#d4a017;font-family:monospace">0</kbd><span style="color:#b0b0b0">Todos los departamentos</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#118dff;font-family:monospace">1-9</kbd><span style="color:#b0b0b0">Seleccionar C-1 a C-9</span>
+        <kbd style="background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.1);color:#b0b0b0;font-family:monospace">Esc</kbd><span style="color:#b0b0b0">Cerrar modales</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT MODULES (order matters!) ===== -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/ui-utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/components.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/export.js"></script>
+<script src="js/monitoring.js"></script>
+<script src="js/incidence.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

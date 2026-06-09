@@ -1,0 +1,258 @@
+/* ========================================================================
+   filters.css — Date filter, search, filter upgrade, category chips
+   Source: Sections 13-14 + Section 0 parts
+   ======================================================================== */
+
+/* ===== FILTER UPGRADE ===== */
+.filter-actions-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filter-grid-upgraded { display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: end; }
+.btn-auto-reset:hover { background: rgba(0,183,195,0.15); border-color: rgba(0,183,195,0.5); box-shadow: 0 0 12px rgba(0,183,195,0.2); }
+.btn-apply-filter {
+  padding: 7px 18px; border-radius: 8px;
+  border: 1px solid rgba(212,160,23,0.4);
+  background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+  color: #d4a017; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 5px;
+  text-transform: uppercase;
+}
+.btn-apply-filter:hover { background: linear-gradient(135deg, rgba(212,160,23,0.25), rgba(212,160,23,0.1)); box-shadow: 0 0 12px rgba(212,160,23,0.2); }
+.btn-reset-filter {
+  padding: 7px 14px; border-radius: 8px;
+  border: 1px solid rgba(253,98,94,0.3); background: rgba(253,98,94,0.08);
+  color: #fd625e; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 5px;
+  text-transform: uppercase;
+}
+.btn-reset-filter:hover { background: rgba(253,98,94,0.15); border-color: rgba(253,98,94,0.5); box-shadow: 0 0 12px rgba(253,98,94,0.2); }
+.premium-date-input {
+  padding: 7px 12px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04); color: #e8e8e8;
+  font-size: 0.8rem; font-family: inherit;
+  transition: all 0.2s ease; outline: none;
+}
+.premium-date-input:focus { border-color: rgba(212,160,23,0.4); box-shadow: 0 0 8px rgba(212,160,23,0.15); }
+.premium-date-input::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; }
+/* ========================================================================
+   13. REFRESH / DATA SOURCE BAR — Auto-refresh countdown and data source
+   ======================================================================== */
+#refresh-bar {
+  background: rgba(17, 24, 39, 0.8);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#refresh-bar .container,
+.refresh-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.refresh-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.refresh-label i { font-size: 0.7rem; }
+.sheets-connection-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+}
+.refresh-sublabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+.refresh-sublabel i { font-size: 0.65rem; }
+.refresh-time {
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+}
+.progress-track {
+  flex: 1;
+  min-width: 80px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal));
+  border-radius: 2px;
+  transition: width 1s linear;
+  width: 100%;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 20px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  animation: progressGlow 1.5s ease-in-out infinite;
+}
+.refresh-btn {
+  background: none;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  overflow: hidden;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.refresh-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  box-shadow: 0 0 8px rgba(17, 141, 255, 0.2);
+}
+.refresh-btn:active { transform: scale(0.95); }
+.refresh-btn i { transition: transform 0.5s ease; }
+.refresh-btn:hover i { transform: rotate(180deg); }
+/* ========================================================================
+   14. DATE FILTER CARD — Period selection and search
+   ======================================================================== */
+.filter-card {
+  margin-bottom: 20px;
+}
+.filter-header {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.filter-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.5px;
+}
+.filter-header h3 i { font-size: 0.85rem; }
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.filter-field label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.filter-field label i { font-size: 0.65rem; }
+.date-range-display {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 2px 0;
+}
+.date-range {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.date-sep {
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 0.85rem;
+}
+.search-field { margin-left: auto; }
+
+/* ===== DATE MODE BADGE (AUTO / MANUAL) ===== */
+.date-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  animation: modeBadgePulse 2s ease-in-out infinite;
+}
+.date-mode-badge i {
+  font-size: 0.6rem;
+}
+.date-mode-badge.mode-auto {
+  background: rgba(0, 183, 195, 0.15);
+  border: 1px solid rgba(0, 183, 195, 0.4);
+  color: #00b7c3;
+  box-shadow: 0 0 8px rgba(0, 183, 195, 0.15);
+}
+.date-mode-badge.mode-manual {
+  background: rgba(212, 160, 23, 0.15);
+  border: 1px solid rgba(212, 160, 23, 0.5);
+  color: #d4a017;
+  box-shadow: 0 0 8px rgba(212, 160, 23, 0.2);
+  animation: modeBadgePulseGold 2s ease-in-out infinite;
+}
+@keyframes modeBadgePulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 183, 195, 0.15); }
+  50% { box-shadow: 0 0 16px rgba(0, 183, 195, 0.3); }
+}
+@keyframes modeBadgePulseGold {
+  0%, 100% { box-shadow: 0 0 8px rgba(212, 160, 23, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(212, 160, 23, 0.4); }
+}
+/* Manual mode date input highlight */
+.premium-date-input.manual-active {
+  border-color: rgba(212, 160, 23, 0.5);
+  box-shadow: 0 0 8px rgba(212, 160, 23, 0.2);
+}
+
+/* Filter action buttons — defined in inline <style> block of index.html */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

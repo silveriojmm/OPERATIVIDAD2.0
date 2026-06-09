@@ -1,0 +1,118 @@
+/* ========================================================================
+   charts.css — Chart tabs, containers, chart cards
+   Source: Section 17 + Section 0 parts
+   ======================================================================== */
+
+/* ===== CHART CONTAINER ENHANCED ===== */
+.chart-container {
+  min-height: 450px !important;
+  position: relative;
+}
+/* ========================================================================
+   17. CHARTS SECTION — Chart tabs, containers, and chart card styles
+   ======================================================================== */
+.chart-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.chart-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.chart-tab i { font-size: 0.75rem; }
+.chart-tab:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+.chart-tab.active {
+  color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.1);
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(212, 160, 23, 0.1);
+}
+.chart-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 20%; right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue));
+  border-radius: 1px;
+}
+.chart-tab:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+.charts-container { position: relative; }
+.chart-view {
+  display: none;
+  animation: fadeIn 0.3s ease both;
+}
+.chart-view.active { display: block; }
+.chart-container {
+  position: relative;
+  min-height: 400px;
+  width: 100%;
+}
+.chart-container canvas { border-radius: 8px; }
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-card);
+  transition: all var(--anim-base) ease;
+  position: relative;
+  overflow: hidden;
+}
+.chart-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 80%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+  animation: shimmerSweepCard 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.chart-card h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.3px;
+}
+
+
+
+
+
+
+

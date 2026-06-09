@@ -1,0 +1,321 @@
+/* ========================================================================
+   animations.css — All @keyframes animations
+   Extracted from Section 26 and all other sections
+   ======================================================================== */
+
+@keyframes titleShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes titleGlowPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(212,160,23,0.4), 0 0 40px rgba(212,160,23,0.2), 0 0 80px rgba(212,160,23,0.1); }
+  50% { text-shadow: 0 0 30px rgba(212,160,23,0.6), 0 0 60px rgba(212,160,23,0.3), 0 0 100px rgba(212,160,23,0.15); }
+}
+@keyframes lightSweep {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+@keyframes headerBorderGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes headerGradientBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes cardGradientOverlay {
+  0% { opacity: 0; transform: translateY(100%); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-100%); }
+}
+@keyframes microBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes cardShimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, 20px); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -25px); }
+}
+@keyframes floatOrb1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-40px, 60px) scale(1.05); }
+  50% { transform: translate(-50px, 80px) scale(0.95); }
+  75% { transform: translate(30px, -30px) scale(1.02); }
+}
+@keyframes floatOrb2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -30px) scale(1.03); }
+  50% { transform: translate(60px, -40px) scale(0.97); }
+  75% { transform: translate(-20px, 50px) scale(1.05); }
+}
+@keyframes floatOrb3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(-45%, -55%) scale(1.04); }
+  50% { transform: translate(-40%, -60%) scale(0.96); }
+  75% { transform: translate(-55%, -45%) scale(1.02); }
+}
+@keyframes floatOrb4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, -40px) scale(1.06); }
+  66% { transform: translate(20px, 30px) scale(0.94); }
+}
+@keyframes floatOrb5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(50px, 20px) scale(1.03); }
+  40% { transform: translate(30px, -40px) scale(0.97); }
+  60% { transform: translate(-40px, -20px) scale(1.05); }
+  80% { transform: translate(-20px, 30px) scale(0.98); }
+}
+@keyframes shieldPulseRing {
+  0% { width: 90px; height: 90px; opacity: 0.6; border-color: rgba(212, 160, 23, 0.4); }
+  100% { width: 160px; height: 160px; opacity: 0; border-color: rgba(212, 160, 23, 0); }
+}
+@keyframes shieldRotate {
+  0%, 100% { transform: rotateY(0deg); }
+  25% { transform: rotateY(5deg); }
+  75% { transform: rotateY(-5deg); }
+}
+@keyframes shieldPulse {
+  0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px rgba(212,160,23,0.3)); }
+  50% { opacity: 0.7; transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(212,160,23,0.6)); }
+}
+@keyframes loadProgress {
+  0% { width: 0%; }
+  30% { width: 40%; }
+  60% { width: 70%; }
+  90% { width: 95%; }
+  100% { width: 100%; }
+}
+@keyframes shimmerSweep {
+  0% { transform: translateX(-40px); }
+  100% { transform: translateX(260px); }
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shimmerSweepBadge {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+@keyframes singleClickPulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.3); }
+  50% { box-shadow: 0 0 12px 2px rgba(212, 160, 23, 0.1); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+}
+@keyframes pulseAlert {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(253, 98, 94, 0); }
+  50% { box-shadow: 0 0 12px rgba(253, 98, 94, 0.3); }
+}
+@keyframes uploadBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes modalEnhancedIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--accent-green); }
+  50% { opacity: 0.5; box-shadow: 0 0 12px var(--accent-green); }
+}
+@keyframes progressGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+@keyframes pulseBadge {
+  0%, 100% { box-shadow: 0 0 8px rgba(253, 98, 94, 0.5); }
+  50% { box-shadow: 0 0 16px rgba(253, 98, 94, 0.8); }
+}
+@keyframes cardEntrance {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes valueCountUp {
+  0% { opacity: 0; transform: translateY(8px); text-shadow: 0 0 0 transparent; }
+  40% { text-shadow: 0 0 30px rgba(212, 160, 23, 0.6), 0 0 60px rgba(212, 160, 23, 0.3); }
+  100% { opacity: 1; transform: translateY(0); text-shadow: 0 0 20px rgba(212, 160, 23, 0.2); }
+}
+@keyframes shimmerSweepCard {
+  0% { left: -100%; }
+  40% { left: 150%; }
+  100% { left: 150%; }
+}
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(40px); }
+}
+@keyframes expandHintPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212,160,23,0.3); }
+  50% { box-shadow: 0 0 8px 2px rgba(212,160,23,0.15); }
+}
+@keyframes priorityShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes shieldRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.3); }
+  70% { box-shadow: 0 0 0 35px rgba(212, 160, 23, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+}
+@keyframes chartBorderGlow {
+  0%, 100% { border-color: rgba(212, 160, 23, 0.12); }
+  50% { border-color: rgba(212, 160, 23, 0.22); }
+}
+@keyframes iconPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(212, 160, 23, 0.06); }
+}
+@keyframes kpiCardEntrance {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes loadingOrbit {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes loadingOrbitReverse {
+  0% { transform: translate(-50%, -50%) rotate(360deg); }
+  100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+@keyframes loadingGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes ddDropdownFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes incidenceGlow {
+  0%, 100% { box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(212,160,23,0.2), 0 0 120px rgba(212,160,23,0.08), inset 0 1px 0 rgba(255,255,255,0.06); border-color: rgba(212,160,23,0.35); }
+  50% { box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 100px rgba(212,160,23,0.35), 0 0 160px rgba(212,160,23,0.15), inset 0 1px 0 rgba(255,255,255,0.08); border-color: rgba(212,160,23,0.55); }
+}
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+@keyframes drFlagWave {
+  0%, 100% {
+    color: #ffffff;
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+  }
+  12% {
+    color: #CE1126;
+    transform: translateY(-5px) scale(1.06);
+    text-shadow: 0 0 16px rgba(206,17,38,0.5), 0 4px 12px rgba(206,17,38,0.3);
+  }
+  25% {
+    color: #002D62;
+    transform: translateY(-2px) scale(1.02);
+    text-shadow: 0 0 14px rgba(0,45,98,0.5), 0 2px 8px rgba(0,45,98,0.3);
+  }
+  37% {
+    color: #ffffff;
+    transform: translateY(2px) scale(0.98);
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+  }
+  50% {
+    color: #CE1126;
+    transform: translateY(-4px) scale(1.05);
+    text-shadow: 0 0 16px rgba(206,17,38,0.5), 0 4px 10px rgba(206,17,38,0.3);
+  }
+  62% {
+    color: #002D62;
+    transform: translateY(-1px) scale(1.01);
+    text-shadow: 0 0 14px rgba(0,45,98,0.5), 0 2px 6px rgba(0,45,98,0.3);
+  }
+  75% {
+    color: #ffffff;
+    transform: translateY(1px) scale(0.99);
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+  }
+  87% {
+    color: #CE1126;
+    transform: translateY(-3px) scale(1.04);
+    text-shadow: 0 0 14px rgba(206,17,38,0.5), 0 3px 8px rgba(206,17,38,0.3);
+  }
+}
+
+@keyframes debiTitleColorShift {
+  0% { color: #d4a017; text-shadow: 0 0 20px rgba(212,160,23,0.5); }
+  15% { color: #118dff; text-shadow: 0 0 20px rgba(17,141,255,0.5); }
+  30% { color: #00b7c3; text-shadow: 0 0 20px rgba(0,183,195,0.5); }
+  45% { color: #61d800; text-shadow: 0 0 20px rgba(97,216,0,0.5); }
+  60% { color: #a669c2; text-shadow: 0 0 20px rgba(166,105,194,0.5); }
+  75% { color: #fd625e; text-shadow: 0 0 20px rgba(253,98,94,0.5); }
+  90% { color: #ff8c42; text-shadow: 0 0 20px rgba(255,140,66,0.5); }
+  100% { color: #d4a017; text-shadow: 0 0 20px rgba(212,160,23,0.5); }
+}
+@keyframes debiGradientBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* ========================================================================
+   26. ANIMATIONS — Keyframes used throughout the dashboard
+   ======================================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
