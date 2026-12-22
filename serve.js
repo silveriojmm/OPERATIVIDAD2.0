@@ -40,52 +40,46 @@ const CACHE_CONTROL = {
   '.svg': 'public, max-age=604800',
 };
 
-const server = http.createServer((req, res) => {
-  let filePath = req.url.split('?')[0];
-
-  if (filePath === '/' || filePath === '') {
-    filePath = '/index.html';
-  }
-
-  // Security: prevent directory traversal
-  const fullPath = path.join(ROOT_DIR, filePath);
-  if (!fullPath.startsWith(ROOT_DIR)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  fs.readFile(fullPath, (err, data) => {
-    if (err) {
-      if (err.code === 'ENOENT') {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('<h1>404 - Not Found</h1><p>The requested resource was not found.</p>');
-      } else if (err.code === 'EISDIR') {
-        res.writeHead(302, { 'Location': filePath + '/index.html' });
-        res.end();
-      } else {
-        res.writeHead(500, { 'Content-Type': 'text/plain' });
-        res.end('Internal Server Error');
-      }
-      return;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const cacheControl = CACHE_CONTROL[ext] || 'no-cache';
-
+// Local development only. Serve explicitly enumerated public file types;
+// never serve source control, dotfiles, scripts outside public directories or symlinks.
+const isPublic = rel => /^(?:index\.html|robots\.txt|logo(?:-[a-z]+)?\.(?:png|svg)|(?:assets|css|js|data)\/[A-Za-z0-9_./-]+)$/.test(rel)
+  && !rel.split('/').some(part => !part || part.startsWith('.'));
+const server = http.createServer(async (req, res) => {
+  const respond = (status, message, extra = {}) => {
+    res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff', ...extra });
+    res.end(req.method === 'HEAD' ? undefined : message);
+  };
+  if (req.method !== 'GET' && req.method !== 'HEAD') return respond(405, 'Method not allowed', { Allow: 'GET, HEAD' });
+  let rel;
+  try {
+    const raw = decodeURIComponent(req.url.split('?')[0]);
+    if (raw.includes('\\') || raw.includes('\0') || !raw.startsWith('/')) return respond(400, 'Bad request');
+    rel = raw === '/' ? 'index.html' : raw.slice(1);
+  } catch (_) { return respond(400, 'Bad request'); }
+  if (!isPublic(rel)) return respond(404, 'Not found');
+  const fullPath = path.resolve(ROOT_DIR, rel);
+  try {
+    const real = await fs.promises.realpath(fullPath);
+    const relative = path.relative(ROOT_DIR, real);
+    if (relative !== rel || !isPublic(relative)) return respond(404, 'Not found');
+    const info = await fs.promises.stat(real);
+    if (!info.isFile()) return respond(404, 'Not found');
+    const ext = path.extname(real).toLowerCase();
+    const contentType = MIME_TYPES[ext];
+    if (!contentType) return respond(404, 'Not found');
+    const data = req.method === 'HEAD' ? undefined : await fs.promises.readFile(real);
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': cacheControl,
+      'Content-Length': info.size,
+      'Cache-Control': 'no-cache',
       'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Content-Security-Policy': "object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
     });
     res.end(data);
-  });
+  } catch (err) {
+    return respond(err.code === 'ENOENT' ? 404 : 500, err.code === 'ENOENT' ? 'Not found' : 'Internal server error');
+  }
 });
-
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n  DN Z45 Dashboard Server`);
-  console.log(`  Running on http://localhost:${PORT}`);
-  console.log(`  Serving from: ${ROOT_DIR}`);
-  console.log(`  Press Ctrl+C to stop\n`);
-});
+server.listen(PORT, '127.0.0.1', () => console.log('Servidor local: http://localhost:' + PORT));

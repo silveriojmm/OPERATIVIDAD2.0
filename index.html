@@ -10,7 +10,8 @@
 <meta name="keywords" content="Policia Nacional Dominicana, DN Z45, operatividad, dashboard, inteligencia policial, Distrito Nacional">
 <meta name="author" content="Policia Nacional Dominicana — Direccion Central DN Z45">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://dnz45.gob.do/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:title" content="Operatividad DN Z45 — Centro de Comando Tactico">
@@ -64,6 +65,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
+<a class="skip-to-content" href="#main-content">Saltar al contenido principal</a>
 
 <noscript>
   <div style="position:fixed;inset:0;background:#0a0e17;color:#e8e8e8;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;text-align:center;padding:2rem;z-index:99999">
@@ -98,7 +100,7 @@
     <div class="loading-text" id="loading-text">GESTIÓN DE OPERATIVIDAD</div>
     <div class="loading-sub">DIRECCIÓN CENTRAL DE ANÁLISIS Y DOCUMENTACIÓN DELICTIVA</div>
     <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
-    <div class="loading-percent" id="loading-percent">0%</div>
+    <div class="loading-percent" id="loading-percent" aria-hidden="true">0%</div>
   </div>
 </div>
 
@@ -257,7 +259,7 @@
 </button>
 
 <!-- Main content wrapper -->
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
 <!-- ===== ROW 1 — EXECUTIVE SUMMARY BAR ===== -->
 <div class="container pbi-row animate-slide-up reveal-on-scroll">
