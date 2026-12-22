@@ -41,3 +41,46 @@ Abrir http://localhost:3001. Finalizar con Ctrl+C. El servidor de desarrollo no 
 GitHub conserva versiones de código. Publicar solo una copia de demostración previamente revisada y autorizada; mantener dependencias actualizadas y registrar modificaciones. Las integraciones y datos institucionales no forman parte de esta documentación pública.
 
 **Autor:** José Manuel Martínez Silverio.
+
+## Inventario técnico auditado
+Corte público main, commit ebed0cd, anterior a este inventario. Recuento de líneas físicas (incluye comentarios y líneas vacías), no de instrucciones ejecutables. Para evitar divulgar procedimientos o información institucional, se detallan únicamente módulos generales; archivos con posibles detalles institucionales se agrupan por tipo.
+
+| Lenguaje | Archivos auditados | Líneas |
+|---|---:|---:|
+| HTML | 1 | 672 |
+| CSS | 16 | 8,878 |
+| JavaScript | 10 | 7,885 |
+| **Total código auditado** | **27** | **17,435** |
+
+| Archivo | Líneas | Función |
+|---|---:|---|
+| index.html | 672 | Marcado de interfaz |
+| serve.js | 91 | Servidor de desarrollo |
+| css/animations.css | 321 | Animaciones |
+| css/cards.css | 835 | Tarjetas y rejillas |
+| css/charts.css | 118 | Presentación gráfica |
+| css/enhancements.css | 903 | Mejoras visuales |
+| css/filters.css | 258 | Controles y filtros |
+| css/footer.css | 189 | Pie de página |
+| css/header.css | 731 | Encabezado |
+| css/loading.css | 185 | Estados de carga |
+| css/modals.css | 417 | Ventanas y diálogos |
+| css/presentation.css | 946 | Diseño del módulo de presentación |
+| css/reset.css | 226 | Estilos base |
+| css/responsive.css | 832 | Adaptación a pantallas |
+| css/sidebar.css | 755 | Navegación lateral |
+| css/tables.css | 1,165 | Presentación de tablas |
+| css/utilities.css | 853 | Clases auxiliares |
+| css/variables.css | 144 | Tokens de diseño |
+| js/app.js | 721 | Inicialización |
+| js/charts.js | 920 | Representaciones gráficas |
+| js/components.js | 1,042 | Componentes de interfaz |
+| js/dashboard.js | 1,054 | Composición de interfaz |
+| js/effects.js | 394 | Efectos visuales |
+| js/export.js | 835 | Herramientas de exportación |
+| js/fullscreen.js | 1,878 | Vistas ampliadas |
+| js/ui-utils.js | 667 | Ayudas de interfaz |
+| js/utils.js | 283 | Utilidades JavaScript |
+| robots.txt | 14 | Directivas de indexación; no equivale a control de acceso |
+
+Árbol general: raíz index.html, serve.js, robots.txt y README; carpetas css/ y js/ con módulos de la tabla, más recursos agrupados. Inventario excluido (metadata únicamente): 2 CSS, 4 JS, 1 JSON, 4 PNG y 1 SVG. Total de 41 archivos (27 de código auditados + README y robots.txt + 12 agrupados). El recuento de 17,435 líneas es parcial y no incluye datos institucionales. No utilizar estos elementos en una demostración pública.
