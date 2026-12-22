@@ -43,6 +43,7 @@ function showToast(message, type, duration) {
 
     var toast = document.createElement('div');
     toast.className = 'toast toast-' + type;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
     toast.style.cssText =
       'display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;' +
       'background:rgba(20,24,33,0.95);border:1px solid ' + colors[type] + '33;' +
@@ -53,7 +54,7 @@ function showToast(message, type, duration) {
     toast.innerHTML =
       '<i class="fa-solid ' + (icons[type] || icons.info) + '" style="color:' + (colors[type] || colors.info) + ';font-size:1rem"></i>' +
       '<span style="flex:1">' + sanitize(message) + '</span>' +
-      '<button onclick="this.parentElement.remove()" style="background:none;border:none;color:#888;cursor:pointer;font-size:0.8rem;padding:0 2px"><i class="fa-solid fa-xmark"></i></button>';
+      '<button type="button" aria-label="Cerrar notificación" onclick="this.parentElement.remove()" style="background:none;border:none;color:#888;cursor:pointer;font-size:0.8rem;padding:0 2px"><i class="fa-solid fa-xmark"></i></button>';
 
     container.appendChild(toast);
 
