@@ -848,3 +848,35 @@
   .filter-grid-upgraded { grid-template-columns: minmax(0, 1fr); }
   .date-range .premium-date-input { flex: initial; }
 }
+
+/* Encabezado: escudos simétricos, título central, incluso en pantallas estrechas. */
+@media screen {
+  #header { position: relative; top: auto; }
+  #header .header-inner {
+    display: grid;
+    grid-template-columns: clamp(48px, 12vw, 128px) minmax(0, 1fr) clamp(48px, 12vw, 128px);
+    align-items: center;
+    gap: clamp(6px, 1.4vw, 16px);
+  }
+  #header .header-left, #header .header-right-logo { min-width: 0; justify-content: center; }
+  #header .header-center { min-width: 0; overflow-wrap: anywhere; }
+  #header .header-logo-wrapper { width: 100%; min-width: 0; }
+  #header .header-logo-wrapper .header-logo {
+    width: 100% !important;
+    height: clamp(48px, 9vw, 105px) !important;
+    object-fit: contain;
+  }
+  #header.scrolled .header-logo-wrapper .header-logo { height: clamp(40px, 6vw, 56px) !important; }
+}
+@media screen and (max-width: 600px) {
+  #header .header-title-premium { font-size: clamp(.9rem, 3.5vw, 1.1rem); letter-spacing: .5px; padding: 3px 0; }
+  #header .header-desc-blue { font-size: clamp(.59rem, 2.25vw, .85rem); letter-spacing: .35px; margin: 3px 0; }
+  #header .header-date-range { font-size: .65rem; }
+  #header .header-decorative-line { margin: 3px auto; }
+  #header.scrolled .header-title-premium { font-size: clamp(.85rem, 3.1vw, 1rem); letter-spacing: .4px; }
+}
+/* En escritorio las barras laterales son fijas: reserva el mismo espacio a
+   ambos lados para que los escudos queden visibles y el título siga centrado. */
+@media screen and (min-width: 1025px) {
+  #header .header-inner { padding-inline: calc(max(var(--sidebar-width), var(--side-panel-width)) + 16px); }
+}
